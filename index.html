@@ -111,7 +111,7 @@
             96% { opacity: 0; }
         }
 
-        /* CUBE 3D NÂNG CẤP */
+        /* CUBE 3D */
         .giant-cube-container {
             position: fixed;
             width: 100%;
@@ -182,7 +182,6 @@
             position: sticky;
             top: 20px;
             z-index: 1000;
-            transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
         }
 
         .logo {
@@ -230,12 +229,6 @@
         }
 
         .nav-links a:hover:after { width: 100%; }
-
-        .user-info {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
 
         .hamburger {
             display: none;
@@ -307,7 +300,6 @@
             box-shadow: 0 0 0 12px rgba(255,215,0,0.3), 0 0 70px rgba(255,215,0,0.5);
             position: relative;
             z-index: 3;
-            transition: all 0.6s cubic-bezier(0.2,0.8,0.2,1);
         }
 
         .glow-ring {
@@ -364,7 +356,6 @@
             margin: 0 auto 5rem;
         }
 
-        /* GLASS CARD - ĐỒNG BỘ */
         .levels-grid, .zoom-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
@@ -444,9 +435,10 @@
         .level-body p, .course-body p {
             color: var(--text-secondary);
             line-height: 1.7;
+            text-decoration: none !important;
+            border-bottom: none !important;
         }
 
-        /* ACTION BUTTONS */
         .action-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
@@ -559,6 +551,7 @@
     </style>
 </head>
 <body>
+    <!-- Phần body giữ nguyên như file trước, chỉ thay đổi CSS đã xóa gạch chân -->
     <div class="bg-canvas">
         <div class="bg-gradient"></div>
         <div class="perspective-grid"></div>
@@ -686,8 +679,7 @@
             </div>
         </section>
 
-
-          <section class="zoom-courses" style="padding-top: 140px;">
+        <section class="zoom-courses" style="padding-top: 140px;">
             <div class="container">
                 <h2 class="section-title" style="margin-bottom: 2.2rem;">Khóa Học Online Qua Zoom</h2>
                 <p class="section-subtitle">Các lớp học trực tuyến tương tác cao với giáo viên giàu kinh nghiệm</p>
