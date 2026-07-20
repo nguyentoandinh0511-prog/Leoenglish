@@ -517,21 +517,6 @@
             justify-content: center;
         }
 
-        #adminTerminal {
-            display: none;
-            position: fixed;
-            bottom: 40px;
-            right: 40px;
-            width: 420px;
-            background: rgba(18,14,2,0.95);
-            border: 1px solid rgba(255,215,0,0.45);
-            border-radius: 24px;
-            box-shadow: var(--glow);
-            overflow: hidden;
-            z-index: 10002;
-            backdrop-filter: blur(20px);
-        }
-
         .firefly {
             position: fixed;
             background: #FFD700;
@@ -837,32 +822,6 @@
         </div>
     </div>
 
-    <div id="adminTerminal">
-        <div style="background: #0F0A00; padding: 16px 28px; display: flex; justify-content: space-between; align-items: center; color: #E6DFCC; font-size: 0.95rem; border-bottom: 1px solid rgba(255,215,0,0.3);">
-            <span><i class="fas fa-terminal"></i> LEO ENGLISH HUB ADMIN</span>
-            <span onclick="toggleTerminal()" style="cursor: pointer; color: #FF6666;"><i class="fas fa-times"></i></span>
-        </div>
-        <div id="terminalLog" style="padding: 24px; height: 220px; overflow-y: auto; font-family: ui-monospace, monospace; font-size: 0.9rem; background: #0A0700; color: #FFD700;">
-            <div>[SYSTEM] Terminal initialized...</div>
-            <div>[SYSTEM] Ready to sync new students.</div>
-        </div>
-        <form onsubmit="addStudentFromTerminal(event)" style="padding: 28px; background: #0F0A00;">
-            <div style="margin-bottom: 20px;">
-                <span style="color: #FFD700;">username → </span>
-                <input type="text" id="termUsername" placeholder="hocvien01" required style="background: transparent; border: none; color: #E6DFCC; font-family: inherit; outline: none; width: 70%;">
-            </div>
-            <div style="margin-bottom: 24px;">
-                <span style="color: #FFD700;">password → </span>
-                <input type="text" id="termPassword" placeholder="••••••" required style="background: transparent; border: none; color: #E6DFCC; font-family: inherit; outline: none; width: 70%;">
-            </div>
-            <button type="submit" style="width: 100%; background: linear-gradient(90deg, #FFD700, #FFAA00); color: #0F0A00; border: none; padding: 14px; font-weight: 700; font-family: 'Orbitron', sans-serif; border-radius: 9999px; cursor: pointer;">PUSH TO DATABASE</button>
-        </form>
-    </div>
-
-    <div onclick="toggleTerminal()" style="position: fixed; bottom: 48px; left: 48px; width: 58px; height: 58px; background: rgba(18,14,2,0.95); border: 2px solid #FFD700; color: #FFD700; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 0 30px rgba(255,215,0,0.5); z-index: 10000;" title="Admin Terminal">
-        <i class="fas fa-code"></i>
-    </div>
-
     <script>
         const firebaseConfig = {
             apiKey: "AIzaSyBr5WUp7m6kEfzJur4HLqEMS6vCDKhgjyA",
@@ -983,43 +942,6 @@
             });
         }
 
-        function toggleTerminal() {
-            const term = document.getElementById('adminTerminal');
-            term.style.display = (term.style.display === 'block') ? 'none' : 'block';
-        }
-
-        function printTerminalLog(text) {
-            const logDiv = document.getElementById('terminalLog');
-            if (logDiv) {
-                const entry = document.createElement('div');
-                entry.innerHTML = text;
-                logDiv.appendChild(entry);
-                logDiv.scrollTop = logDiv.scrollHeight;
-            }
-        }
-
-        function addStudentFromTerminal(event) {
-            event.preventDefault();
-            const username = document.getElementById('termUsername').value.trim();
-            const password = document.getElementById('termPassword').value.trim();
-            
-            printTerminalLog(`<span style="color:#FFD700">[INFO]</span> Đang đẩy học viên <b>${username}</b>...`);
-
-            firebase.database().ref('students/' + username).set({
-                username: username,
-                password: password,
-                updatedAt: new Date().toISOString()
-            })
-            .then(() => {
-                printTerminalLog(`<span style="color:#FFD700">✓ Thành công! Học viên ${username} đã được thêm.</span>`);
-                document.getElementById('termUsername').value = '';
-                document.getElementById('termPassword').value = '';
-            })
-            .catch((err) => {
-                printTerminalLog(`<span style="color:#FF6666">✗ Lỗi: ${err.message}</span>`);
-            });
-        }
-
         function createFireflies() {
             const container = document.body;
             const totalFireflies = 18;
@@ -1056,12 +978,6 @@
             });
         }
 
-        document.addEventListener('keydown', function(e) {
-            if (e.ctrlKey && e.key === 't') {
-                e.preventDefault();
-                toggleTerminal();
-            }
-        });
     </script>
 </body>
 </html>
