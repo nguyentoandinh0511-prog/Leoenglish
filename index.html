@@ -1,20 +1,22 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="icon" href="icons/favicon.ico" type="image/x-icon">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#FFD700">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#FFD700">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app; frame-src https://leo-english-hub.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
     <title>Leo English - Tiếng Anh Chuyên Nghiệp</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;900&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 
     <style>
         :root {
@@ -646,7 +648,7 @@
                 <p class="section-subtitle">Chọn lộ trình phù hợp với trình độ hiện tại và mục tiêu của bạn</p>
                 
                 <div class="levels-grid">
-                    <a href="https://leoenglish-level-starter.vercel.app" target="_blank" class="level-card">
+                    <a href="https://leoenglish-level-starter.vercel.app" target="_blank" rel="noopener noreferrer" class="level-card">
                         <div class="fireflies"></div>
                         <div class="level-header">
                             <div class="level-icon"><i class="fas fa-seedling"></i></div>
@@ -658,7 +660,7 @@
                         </div>
                     </a>
 
-                    <a href="https://leoenglish-level-beginner.vercel.app" target="_blank" class="level-card">
+                    <a href="https://leoenglish-level-beginner.vercel.app" target="_blank" rel="noopener noreferrer" class="level-card">
                         <div class="fireflies"></div>
                         <div class="level-header">
                             <div class="level-icon"><i class="fas fa-baby"></i></div>
@@ -670,7 +672,7 @@
                         </div>
                     </a>
 
-                    <a href="https://leoenglish-level-preintermediate.vercel.app" target="_blank" class="level-card">
+                    <a href="https://leoenglish-level-preintermediate.vercel.app" target="_blank" rel="noopener noreferrer" class="level-card">
                         <div class="fireflies"></div>
                         <div class="level-header">
                             <div class="level-icon"><i class="fas fa-chart-line"></i></div>
@@ -682,7 +684,7 @@
                         </div>
                     </a>
 
-                    <a href="https://leoenglish-level-intermediate.vercel.app" target="_blank" class="level-card">
+                    <a href="https://leoenglish-level-intermediate.vercel.app" target="_blank" rel="noopener noreferrer" class="level-card">
                         <div class="fireflies"></div>
                         <div class="level-header">
                             <div class="level-icon"><i class="fas fa-trophy"></i></div>
@@ -781,13 +783,13 @@
         <div class="actions" style="padding: 110px 0;">
             <div class="container">
                 <div class="action-grid">
-                    <a href="https://zalo.me/0799713094" target="_blank" onclick="event.stopImmediatePropagation()" class="action-btn btn-register">
+                    <a href="https://zalo.me/0799713094" target="_blank" rel="noopener noreferrer" onclick="event.stopImmediatePropagation()" class="action-btn btn-register">
                         <i class="fas fa-user-plus"></i> GHI DANH KHÓA HỌC
                     </a>
-                    <a href="https://zalo.me/0799713094" target="_blank" onclick="event.stopImmediatePropagation()" class="action-btn btn-software">
+                    <a href="https://zalo.me/0799713094" target="_blank" rel="noopener noreferrer" onclick="event.stopImmediatePropagation()" class="action-btn btn-software">
                         <i class="fas fa-laptop-code"></i> MUA PHẦN MỀM HỌC
                     </a>
-                    <a href="https://zalo.me/0799713094" target="_blank" class="action-btn btn-zalo">
+                    <a href="https://zalo.me/0799713094" target="_blank" rel="noopener noreferrer" class="action-btn btn-zalo">
                         <i class="fab fa-whatsapp"></i> TƯ VẤN QUA ZALO
                     </a>
                 </div>
@@ -808,12 +810,12 @@
             <h2 style="text-align: center; margin-bottom: 36px; color: white; font-family: 'Orbitron', sans-serif; font-size: 2.1rem; letter-spacing: 2px;">ĐĂNG NHẬP</h2>
             <form id="firebaseLoginForm" onsubmit="executeFirebaseLogin(event)">
                 <div style="margin-bottom: 28px;">
-                    <label style="display: block; margin-bottom: 10px; font-weight: 500; color: #E6DFCC;">Tên đăng nhập</label>
-                    <input type="text" id="loginUsername" required placeholder="Nhập username..." style="width: 100%; padding: 18px 24px; background: rgba(31,24,2,0.7); border: 1px solid rgba(255,215,0,0.2); border-radius: 18px; font-size: 1.05rem; color: white; outline: none;">
+                    <label for="loginUsername" style="display: block; margin-bottom: 10px; font-weight: 500; color: #E6DFCC;">Tên đăng nhập</label>
+                    <input type="text" id="loginUsername" required maxlength="254" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Nhập username..." style="width: 100%; padding: 18px 24px; background: rgba(31,24,2,0.7); border: 1px solid rgba(255,215,0,0.2); border-radius: 18px; font-size: 1.05rem; color: white; outline: none;">
                 </div>
                 <div style="margin-bottom: 36px;">
-                    <label style="display: block; margin-bottom: 10px; font-weight: 500; color: #E6DFCC;">Mật khẩu</label>
-                    <input type="password" id="loginPassword" required placeholder="••••••••" style="width: 100%; padding: 18px 24px; background: rgba(31,24,2,0.7); border: 1px solid rgba(255,215,0,0.2); border-radius: 18px; font-size: 1.05rem; color: white; outline: none;">
+                    <label for="loginPassword" style="display: block; margin-bottom: 10px; font-weight: 500; color: #E6DFCC;">Mật khẩu</label>
+                    <input type="password" id="loginPassword" required maxlength="128" autocomplete="current-password" placeholder="••••••••" style="width: 100%; padding: 18px 24px; background: rgba(31,24,2,0.7); border: 1px solid rgba(255,215,0,0.2); border-radius: 18px; font-size: 1.05rem; color: white; outline: none;">
                 </div>
                 <button type="submit" style="width: 100%; background: linear-gradient(90deg, #FFD700, #FFAA00); color: #0F0A00; border: none; padding: 18px; font-size: 1.15rem; font-weight: 700; font-family: 'Orbitron', sans-serif; border-radius: 9999px; cursor: pointer; text-transform: uppercase;">
                     Đăng Nhập
@@ -848,17 +850,22 @@
                         
                         userSection.innerHTML = `
                             <span style="margin-right: 18px; display: flex; align-items: center; gap: 8px; color:#FFF; font-weight:600;">
-                                <i class="fas fa-user-circle" style="color:#FFD700;"></i> ${displayName}
+                                <i class="fas fa-user-circle" style="color:#FFD700;"></i>
+                                <span data-display-name></span>
                             </span>
                             <button onclick="handleLogout()" style="background: transparent; color: #FFD700; border: 1px solid #FFD700; padding: 9px 22px; border-radius: 9999px; cursor: pointer; font-weight: 500;">Đăng xuất</button>
                         `;
                         
                         mobileUserSection.innerHTML = `
                             <span style="display: flex; align-items: center; gap: 10px; color:#FFF; font-weight:600; font-size: 1.15rem;">
-                                <i class="fas fa-user-circle" style="color:#FFD700;"></i> ${displayName}
+                                <i class="fas fa-user-circle" style="color:#FFD700;"></i>
+                                <span data-display-name></span>
                             </span>
                             <button onclick="handleLogout(); toggleMobileMenu();" style="background: transparent; color: #FF6666; border: 1px solid #FF6666; padding: 12px 32px; border-radius: 9999px; cursor: pointer; font-weight: 600; width: 100%; max-width: 260px;">Đăng xuất</button>
                         `;
+
+                        userSection.querySelector('[data-display-name]').textContent = displayName;
+                        mobileUserSection.querySelector('[data-display-name]').textContent = displayName;
                     } else {
                         userSection.innerHTML = `
                             <button onclick="handleLogin()" style="background: linear-gradient(90deg, #FFD700, #FFAA00); color: #0F0A00; border: none; padding: 11px 26px; border-radius: 9999px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px;">
