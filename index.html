@@ -536,23 +536,1466 @@
             100% { transform: translateY(-20vh) scale(0.7); opacity: 0; }
         }
 
+        /* ===== SPIRIT BEAST PORTAL LEVEL SYSTEM ===== */
+        .level-journey-label {
+            width: fit-content;
+            margin: 0 auto 18px;
+            padding: 8px 16px;
+            border: 1px solid rgba(255, 215, 0, 0.28);
+            border-radius: 999px;
+            background: rgba(255, 215, 0, 0.07);
+            color: #FFD95A;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-align: center;
+        }
+
+        .portal-levels-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 30px;
+            position: relative;
+        }
+
+        .portal-levels-grid::before {
+            content: '';
+            position: absolute;
+            top: 48%;
+            right: 6%;
+            left: 6%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #FFD700, #D05CFF, #57C8FF, #8B6CFF, #FF6235, transparent);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.32);
+            opacity: 0.34;
+        }
+
+        .portal-card {
+            --portal-color: #FFD34E;
+            --portal-color-rgb: 255, 211, 78;
+            --portal-secondary: #FF8A00;
+            grid-column: span 2;
+            min-height: 560px;
+            isolation: isolate;
+            border-color: rgba(var(--portal-color-rgb), 0.38);
+            background:
+                linear-gradient(165deg, rgba(var(--portal-color-rgb), 0.13), transparent 36%),
+                linear-gradient(180deg, rgba(13, 11, 22, 0.82), rgba(5, 4, 10, 0.97));
+            box-shadow:
+                0 28px 72px rgba(0, 0, 0, 0.72),
+                0 0 34px rgba(var(--portal-color-rgb), 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            outline: none;
+        }
+
+        .portal-card:nth-child(4) { grid-column: 2 / span 2; }
+        .portal-card:nth-child(5) { grid-column: 4 / span 2; }
+
+        .portal-card::before {
+            z-index: 0;
+            background:
+                radial-gradient(circle at 50% 28%, rgba(var(--portal-color-rgb), 0.26), transparent 38%),
+                repeating-linear-gradient(115deg, transparent 0 42px, rgba(255, 255, 255, 0.018) 43px 44px);
+            opacity: 1;
+        }
+
+        .portal-card::after {
+            content: '';
+            position: absolute;
+            z-index: 4;
+            top: -45%;
+            left: -65%;
+            width: 42%;
+            height: 190%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: rotate(18deg);
+            transition: left 0.85s ease;
+            pointer-events: none;
+        }
+
+        .portal-card:hover,
+        .portal-card:focus-visible {
+            transform: translateY(-9px) !important;
+            border-color: rgba(var(--portal-color-rgb), 0.88);
+            box-shadow:
+                0 34px 90px rgba(0, 0, 0, 0.78),
+                0 0 52px rgba(var(--portal-color-rgb), 0.34),
+                inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        }
+
+        .portal-card:hover::after,
+        .portal-card:focus-visible::after { left: 135%; }
+
+        .portal-card:focus-visible {
+            outline: 3px solid var(--portal-color);
+            outline-offset: 5px;
+        }
+
+        .portal-card:active { transform: translateY(-2px) scale(0.985) !important; }
+
+        .level-starter {
+            --portal-color: #FFD34E;
+            --portal-color-rgb: 255, 211, 78;
+            --portal-secondary: #FF8A00;
+        }
+
+        .level-beginner {
+            --portal-color: #FF63D8;
+            --portal-color-rgb: 255, 99, 216;
+            --portal-secondary: #9B52FF;
+        }
+
+        .level-elementary {
+            --portal-color: #5BDBFF;
+            --portal-color-rgb: 91, 219, 255;
+            --portal-secondary: #2478FF;
+        }
+
+        .level-pre-intermediate {
+            --portal-color: #B38AFF;
+            --portal-color-rgb: 179, 138, 255;
+            --portal-secondary: #6847E8;
+        }
+
+        .level-intermediate {
+            --portal-color: #FF713D;
+            --portal-color-rgb: 255, 113, 61;
+            --portal-secondary: #FF285F;
+        }
+
+        .portal-badge {
+            position: absolute;
+            z-index: 5;
+            top: 20px;
+            left: 20px;
+            padding: 7px 12px;
+            border: 1px solid rgba(var(--portal-color-rgb), 0.55);
+            border-radius: 999px;
+            background: rgba(5, 5, 12, 0.74);
+            color: var(--portal-color);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            box-shadow: 0 0 18px rgba(var(--portal-color-rgb), 0.18);
+        }
+
+        .portal-visual {
+            position: relative;
+            height: 315px;
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+        }
+
+        .portal-aura {
+            position: absolute;
+            width: 78%;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(var(--portal-color-rgb), 0.34), rgba(var(--portal-color-rgb), 0.08) 43%, transparent 68%);
+            filter: blur(7px);
+            animation: portal-pulse 4.8s ease-in-out infinite;
+        }
+
+        .portal-ring {
+            position: absolute;
+            width: 70%;
+            height: 83%;
+            border-radius: 50%;
+            background: conic-gradient(from 40deg, transparent 0 8%, var(--portal-color) 13%, transparent 20% 31%, var(--portal-secondary) 40%, transparent 49% 63%, var(--portal-color) 72%, transparent 81% 91%, var(--portal-secondary));
+            filter: drop-shadow(0 0 12px rgba(var(--portal-color-rgb), 0.78));
+            animation: portal-spin 12s linear infinite;
+        }
+
+        .portal-ring::before {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            border-radius: inherit;
+            background: radial-gradient(ellipse, rgba(var(--portal-color-rgb), 0.22), rgba(5, 5, 12, 0.92) 70%);
+            box-shadow: inset 0 0 32px rgba(var(--portal-color-rgb), 0.45);
+        }
+
+        .portal-ring::after {
+            content: '';
+            position: absolute;
+            inset: -9px;
+            border: 1px dashed rgba(var(--portal-color-rgb), 0.58);
+            border-radius: inherit;
+            animation: portal-spin-reverse 18s linear infinite;
+        }
+
+        .portal-spark {
+            position: absolute;
+            z-index: 2;
+            width: 5px;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: white;
+            box-shadow: 0 0 9px 3px var(--portal-color);
+            animation: spark-drift 4.6s ease-in-out infinite;
+        }
+
+        .portal-spark:nth-of-type(3) { top: 27%; left: 16%; }
+        .portal-spark:nth-of-type(4) { top: 52%; right: 14%; animation-delay: -1.4s; }
+        .portal-spark:nth-of-type(5) { top: 74%; left: 24%; animation-delay: -2.8s; }
+
+        .beast-image {
+            position: relative;
+            z-index: 3;
+            width: 94%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 12px rgba(var(--portal-color-rgb), 0.35));
+            animation: beast-float 5.8s ease-in-out infinite;
+            transition: filter 0.55s ease;
+        }
+
+        .level-starter .beast-image { width: 86%; }
+
+        .portal-card:hover .beast-image,
+        .portal-card:focus-visible .beast-image {
+            filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 22px rgba(var(--portal-color-rgb), 0.62));
+        }
+
+        .portal-content {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 26px 30px;
+            text-align: center;
+        }
+
+        .portal-content h3 {
+            margin: 5px 0 7px;
+            color: #FFFFFF;
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.3rem, 2vw, 1.65rem);
+            letter-spacing: 0.07em;
+            text-shadow: 0 0 22px rgba(var(--portal-color-rgb), 0.58);
+        }
+
+        .portal-kicker {
+            color: var(--portal-color);
+            font-size: 0.83rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+        }
+
+        .portal-content p {
+            margin-top: 5px;
+            color: #DDD8E8;
+            font-size: 0.91rem;
+            line-height: 1.65;
+        }
+
+        .portal-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 46px;
+            margin-top: auto;
+            padding: 11px 14px;
+            border: 1px solid rgba(var(--portal-color-rgb), 0.5);
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(var(--portal-color-rgb), 0.2), rgba(var(--portal-color-rgb), 0.07));
+            color: #FFFFFF;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            box-shadow: inset 0 0 18px rgba(var(--portal-color-rgb), 0.08);
+            transition: background 0.35s ease, box-shadow 0.35s ease, color 0.35s ease;
+        }
+
+        .portal-card:hover .portal-cta,
+        .portal-card:focus-visible .portal-cta {
+            background: linear-gradient(135deg, var(--portal-color), var(--portal-secondary));
+            color: #080610;
+            box-shadow: 0 0 25px rgba(var(--portal-color-rgb), 0.38);
+        }
+
+        @keyframes portal-spin { to { transform: rotate(360deg); } }
+        @keyframes portal-spin-reverse { to { transform: rotate(-360deg); } }
+        @keyframes portal-pulse {
+            0%, 100% { opacity: 0.66; transform: scale(0.92); }
+            50% { opacity: 1; transform: scale(1.06); }
+        }
+        @keyframes beast-float {
+            0%, 100% { transform: translateY(4px); }
+            50% { transform: translateY(-6px); }
+        }
+        @keyframes spark-drift {
+            0%, 100% { opacity: 0.35; transform: translateY(8px) scale(0.75); }
+            50% { opacity: 1; transform: translateY(-8px) scale(1.15); }
+        }
+
+                /* ===== LEO EDUCATION ECOSYSTEM BANNER (SYNCHRONIZED WITH WEBSITE BACKGROUND) ===== */
+        .leo-ecosystem-banner {
+            --eco-gold: #FFD700;
+            --eco-amber: #FFAA00;
+            position: relative;
+            margin: 60px 0 30px;
+            padding: clamp(40px, 5vw, 64px) clamp(20px, 4vw, 56px) clamp(44px, 5vw, 64px);
+            overflow: hidden;
+            isolation: isolate;
+            border: 1px solid rgba(255, 215, 0, 0.22);
+            border-radius: 36px;
+            background:
+                radial-gradient(circle at 50% 0%, rgba(255, 215, 0, 0.09) 0%, rgba(26, 19, 3, 0.65) 45%, rgba(8, 6, 0, 0.98) 85%),
+                linear-gradient(180deg, #0E0B02 0%, #080600 100%);
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 215, 0, 0.2);
+        }
+
+        .leo-ecosystem-banner::before {
+            content: '';
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 215, 0, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 215, 0, 0.04) 1px, transparent 1px);
+            background-size: 52px 52px;
+            mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+        }
+
+        .leo-ecosystem-aurora {
+            position: absolute;
+            z-index: -1;
+            width: 55%;
+            height: 58%;
+            border-radius: 50%;
+            filter: blur(85px);
+            opacity: 0.16;
+            pointer-events: none;
+            animation: eco-aurora 15s ease-in-out infinite alternate;
+        }
+
+        .leo-ecosystem-aurora--one { top: -20%; left: -10%; background: #FFD700; }
+        .leo-ecosystem-aurora--two { top: 20%; right: -15%; background: #FFAA00; animation-delay: -7.5s; }
+
+        .leo-ecosystem-stars {
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            background-image:
+                radial-gradient(circle, rgba(255, 255, 255, 0.7) 0 1px, transparent 1.6px),
+                radial-gradient(circle, rgba(255, 215, 0, 0.55) 0 1px, transparent 1.8px);
+            background-position: 0 0, 32px 42px;
+            background-size: 80px 80px, 120px 120px;
+            opacity: 0.22;
+            animation: eco-stars 25s linear infinite;
+        }
+
+        .leo-ecosystem-fireworks {
+            position: absolute;
+            z-index: 0;
+            inset: 0;
+            width: 100%;
+            height: min(100%, 1000px);
+            pointer-events: none;
+        }
+
+        .leo-ecosystem-content { position: relative; z-index: 2; }
+
+        .leo-ecosystem-software { scroll-margin-top: 120px; }
+
+        .leo-ecosystem-group-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 24px;
+            margin: 0 0 32px;
+        }
+
+        .leo-ecosystem-group-label {
+            color: #FFD700;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-shadow: 0 0 14px rgba(255, 215, 0, 0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .leo-ecosystem-group-title {
+            margin-top: 8px;
+            color: #FFFFFF;
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.65rem, 3.2vw, 2.45rem);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.7);
+        }
+
+        .leo-ecosystem-group-copy {
+            max-width: 480px;
+            color: #E6DFCC;
+            font-size: 0.94rem;
+            line-height: 1.65;
+            text-align: right;
+        }
+
+        .leo-ecosystem-featured-grid,
+        .leo-ecosystem-level-grid { display: grid; gap: 24px; }
+        .leo-ecosystem-featured-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .leo-ecosystem-level-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+        .leo-ecosystem-divider {
+            height: 1px;
+            margin: 50px 0 38px;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.4), rgba(255, 170, 0, 0.4), transparent);
+        }
+
+        /* FULL THẺ DESIGN: The beast image fills the whole card */
+        .leo-ecosystem-card {
+            --eco-card-color: 255, 215, 0;
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            min-width: 0;
+            min-height: 520px;
+            border-radius: 26px;
+            background: #0B0802;
+            border: 1px solid rgba(var(--eco-card-color), 0.35);
+            box-shadow: 0 16px 45px rgba(0, 0, 0, 0.75), 0 0 24px rgba(var(--eco-card-color), 0.12);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s ease, border-color 0.45s ease;
+        }
+
+        .leo-ecosystem-card:hover,
+        .leo-ecosystem-card:focus-within {
+            transform: translateY(-9px) !important;
+            border-color: rgba(var(--eco-card-color), 0.85);
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85), 0 0 42px rgba(var(--eco-card-color), 0.35);
+        }
+
+        /* Individual Card Beast Accent Colors */
+        .leo-ecosystem-card--starter { --eco-card-color: 255, 184, 0; }      /* Lion Radiant Gold */
+        .leo-ecosystem-card--beginner { --eco-card-color: 195, 98, 255; }    /* Unicorn Magic Purple */
+        .leo-ecosystem-card--elementary { --eco-card-color: 66, 222, 255; }  /* White Tiger Ice Cyan */
+        .leo-ecosystem-card--preinter { --eco-card-color: 255, 98, 172; }    /* Nine-Tailed Fox Rose */
+        .leo-ecosystem-card--mandarin { --eco-card-color: 255, 110, 85; }
+        .leo-ecosystem-card--manda { --eco-card-color: 255, 185, 58; }
+        .leo-ecosystem-card--leo10 { --eco-card-color: 72, 226, 255; }
+
+        /* Preview container covers entire background of card */
+        .leo-ecosystem-preview {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            border-radius: 0;
+            overflow: hidden;
+            z-index: 1;
+            background: #090702;
+        }
+
+        .leo-ecosystem-preview img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 18%;
+            transition: transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.5s ease;
+        }
+
+        /* Pre-Intermediate Nine-Tailed Fox is square (1:1), framed beautifully */
+        .leo-ecosystem-card--preinter .leo-ecosystem-preview img {
+            object-position: center 22%;
+        }
+
+        .leo-ecosystem-card:hover .leo-ecosystem-preview img {
+            transform: scale(1.08);
+            filter: saturate(1.12) brightness(1.04);
+        }
+
+        /* Multi-layer Gradient Overlay for crisp text and full beast visibility */
+        .leo-ecosystem-preview::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            background:
+                linear-gradient(180deg, rgba(8, 6, 0, 0.65) 0%, rgba(8, 6, 0, 0.15) 24%, transparent 42%),
+                linear-gradient(0deg, rgba(8, 6, 0, 0.98) 0%, rgba(8, 6, 0, 0.92) 28%, rgba(8, 6, 0, 0.6) 55%, rgba(8, 6, 0, 0.1) 78%, transparent 100%),
+                radial-gradient(circle at 50% 100%, rgba(var(--eco-card-color), 0.18) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        /* Floating Badge at Top Left */
+        .leo-ecosystem-preview-badge {
+            position: absolute;
+            z-index: 4;
+            top: 18px;
+            left: 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            border: 1px solid rgba(var(--eco-card-color), 0.6);
+            border-radius: 999px;
+            background: rgba(8, 6, 0, 0.78);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: rgb(var(--eco-card-color));
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55), 0 0 14px rgba(var(--eco-card-color), 0.22);
+        }
+
+        /* Card Body Overlay at Bottom */
+        .leo-ecosystem-card-body {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            padding: 24px 22px 22px;
+            min-height: auto;
+            margin-top: auto;
+        }
+
+        .leo-ecosystem-card-title {
+            margin-bottom: 9px;
+            color: #FFFFFF;
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+            font-weight: 800;
+            line-height: 1.22;
+            letter-spacing: -0.01em;
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.95), 0 0 22px rgba(var(--eco-card-color), 0.35);
+        }
+
+        .leo-ecosystem-card-description {
+            color: #D5DFED;
+            font-size: 0.88rem;
+            line-height: 1.62;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+            min-height: 68px;
+            margin-bottom: 8px;
+        }
+
+        /* Footer & Actions */
+        .leo-ecosystem-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 10px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .leo-ecosystem-live {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: #D3DFEE;
+            font-size: 0.74rem;
+            font-weight: 500;
+            white-space: nowrap;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .leo-ecosystem-live::before {
+            content: '';
+            width: 7px;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: #5AFFA7;
+            box-shadow: 0 0 10px rgba(90, 255, 167, 0.85);
+            animation: eco-pulse 2.2s infinite ease-in-out;
+        }
+
+        @keyframes eco-pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.35); opacity: 0.75; }
+        }
+
+        .leo-ecosystem-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 40px;
+            padding: 9px 14px;
+            border: 1px solid rgba(var(--eco-card-color), 0.5);
+            border-radius: 12px;
+            background: rgba(var(--eco-card-color), 0.16);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: #FFFFFF;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.64rem;
+            font-weight: 700;
+            line-height: 1.25;
+            text-align: center;
+            text-decoration: none;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .leo-ecosystem-link:hover,
+        .leo-ecosystem-link:focus-visible {
+            background: rgb(var(--eco-card-color));
+            color: #080600;
+            font-weight: 800;
+            box-shadow: 0 0 25px rgba(var(--eco-card-color), 0.6);
+            transform: translateY(-2px);
+            outline: none;
+        }
+
+
+        /* ===== GIAO DIỆN CHO APP DỄ XEM HƠN (SIMPLIFIED APP VIEW) ===== */
+        .leo-ecosystem-group-sub {
+            display: inline-block;
+            font-size: 0.65em;
+            font-weight: 600;
+            color: #FFD700;
+            opacity: 0.9;
+            margin-left: 6px;
+        }
+
+        .leo-ecosystem-app-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .leo-ecosystem-app-card {
+            --app-card-color: 255, 215, 0;
+            position: relative;
+            overflow: hidden;
+            border-radius: 24px;
+            background: linear-gradient(165deg, rgba(22, 17, 4, 0.88) 0%, rgba(10, 8, 2, 0.96) 100%);
+            border: 1px solid rgba(var(--app-card-color), 0.32);
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65), 0 0 20px rgba(var(--app-card-color), 0.08);
+            padding: 26px 22px 22px;
+            display: flex;
+            flex-direction: column;
+            text-decoration: none !important;
+            transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+
+        .leo-ecosystem-app-card:hover,
+        .leo-ecosystem-app-card:focus-visible {
+            transform: translateY(-8px);
+            border-color: rgba(var(--app-card-color), 0.85);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(var(--app-card-color), 0.32);
+            outline: none;
+        }
+
+        .leo-ecosystem-app-card--starter { --app-card-color: 255, 184, 0; }
+        .leo-ecosystem-app-card--beginner { --app-card-color: 195, 98, 255; }
+        .leo-ecosystem-app-card--preinter { --app-card-color: 66, 222, 255; }
+        .leo-ecosystem-app-card--inter { --app-card-color: 255, 170, 0; }
+
+        .leo-ecosystem-app-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .leo-ecosystem-app-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: rgba(var(--app-card-color), 0.15);
+            border: 1px solid rgba(var(--app-card-color), 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: rgb(var(--app-card-color));
+            box-shadow: 0 0 20px rgba(var(--app-card-color), 0.25);
+            transition: transform 0.4s ease;
+        }
+
+        .leo-ecosystem-app-card:hover .leo-ecosystem-app-icon {
+            transform: scale(1.12) rotate(4deg);
+        }
+
+        .leo-ecosystem-app-badge {
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(8, 6, 0, 0.75);
+            border: 1px solid rgba(var(--app-card-color), 0.45);
+            color: rgb(var(--app-card-color));
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+        }
+
+        .leo-ecosystem-app-title {
+            color: #FFFFFF;
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.02rem, 1.35vw, 1.25rem);
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            margin-bottom: 8px;
+            white-space: nowrap;
+        }
+
+        .leo-ecosystem-app-title span {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: rgb(var(--app-card-color));
+            letter-spacing: 0.06em;
+            margin-top: 3px;
+        }
+
+        .leo-ecosystem-app-desc {
+            color: #D5DFED;
+            font-size: 0.86rem;
+            line-height: 1.58;
+            margin-bottom: 12px;
+            min-height: 86px;
+        }
+
+        .leo-ecosystem-app-desc small {
+            display: block;
+            margin-top: 5px;
+            color: #A9B7CA;
+            font-size: 0.78rem;
+            line-height: 1.45;
+        }
+
+        .leo-ecosystem-app-meta {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #E6DFCC;
+            font-size: 0.76rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            width: fit-content;
+        }
+
+        .leo-ecosystem-app-meta i {
+            color: rgb(var(--app-card-color));
+            font-size: 0.74rem;
+        }
+
+        .leo-ecosystem-app-btn {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 40px;
+            padding: 9px 14px;
+            border-radius: 12px;
+            background: rgba(var(--app-card-color), 0.15);
+            border: 1px solid rgba(var(--app-card-color), 0.5);
+            color: #FFFFFF;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.64rem;
+            font-weight: 700;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .leo-ecosystem-app-card:hover .leo-ecosystem-app-btn {
+            background: rgb(var(--app-card-color));
+            color: #080600;
+            font-weight: 800;
+            box-shadow: 0 0 25px rgba(var(--app-card-color), 0.6);
+        }
+
+        @keyframes eco-aurora {
+            to { transform: translate3d(12%, 8%, 0) scale(1.12); }
+        }
+
+        @keyframes eco-stars {
+            to { background-position: 80px 80px, -90px 160px; }
+        }
+
+        @media (max-width: 1200px) {
+            .leo-ecosystem-level-grid,
+            .leo-ecosystem-app-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 20px;
+            }
+            .leo-ecosystem-card {
+                min-height: 480px;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .leo-ecosystem-banner {
+                margin-top: 36px;
+                padding: 34px 16px 36px;
+                border-radius: 26px;
+            }
+            .leo-ecosystem-group-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+                text-align: left;
+            }
+            .leo-ecosystem-group-copy {
+                text-align: left;
+            }
+            .leo-ecosystem-level-grid,
+            .leo-ecosystem-app-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+            .leo-ecosystem-card {
+                min-height: 440px;
+            }
+        }
+
+
+        /* ===== KHÓA HỌC ONLINE QUA ZOOM - 6 LỚP VỚI ẢNH MINH HỌA & CSS ÁNH SÁNG ĐỘNG ===== */
+        .zoom-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 34px;
+            justify-content: center;
+        }
+
+        .course-card {
+            background: linear-gradient(170deg, rgba(22, 17, 3, 0.9) 0%, rgba(10, 8, 2, 0.97) 100%);
+            border: 1px solid rgba(255, 215, 0, 0.32);
+            border-radius: 26px;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s ease, border-color 0.45s ease;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.82), 0 0 25px rgba(255, 215, 0, 0.12);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            display: flex;
+            flex-direction: column;
+            animation: course-card-breathe 7s ease-in-out infinite alternate;
+        }
+
+        .course-card:hover,
+        .course-card:focus-within {
+            transform: translateY(-9px);
+            border-color: rgba(255, 215, 0, 0.85);
+            box-shadow: 0 30px 75px rgba(0, 0, 0, 0.9), 0 0 50px rgba(255, 215, 0, 0.42);
+        }
+
+        @keyframes course-card-breathe {
+            0% {
+                border-color: rgba(255, 215, 0, 0.26);
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.82), 0 0 20px rgba(255, 215, 0, 0.1);
+            }
+            50% {
+                border-color: rgba(255, 215, 0, 0.45);
+                box-shadow: 0 22px 55px rgba(0, 0, 0, 0.85), 0 0 34px rgba(255, 215, 0, 0.24);
+            }
+            100% {
+                border-color: rgba(255, 215, 0, 0.26);
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.82), 0 0 20px rgba(255, 215, 0, 0.1);
+            }
+        }
+
+        /* Vùng ảnh minh họa với tỷ lệ chuẩn 16:10 */
+        .course-media {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background: #080600;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .course-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.5s ease;
+        }
+
+        .course-card:hover .course-media img {
+            transform: scale(1.06);
+            filter: saturate(1.12) brightness(1.05);
+        }
+
+        /* Lớp phủ gradient ánh sáng động */
+        .course-glow-overlay {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(255, 215, 0, 0.2) 0%, transparent 60%),
+                linear-gradient(0deg, rgba(10, 8, 2, 0.92) 0%, rgba(10, 8, 2, 0.2) 35%, transparent 70%);
+            z-index: 2;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .course-card:hover .course-glow-overlay {
+            background:
+                radial-gradient(circle at 20% 30%, rgba(255, 215, 0, 0.32) 0%, transparent 65%),
+                linear-gradient(0deg, rgba(10, 8, 2, 0.92) 0%, rgba(10, 8, 2, 0.15) 35%, transparent 70%);
+        }
+
+        /* Chùm sáng quét qua ảnh định kỳ (Dynamic Light Beam) */
+        .course-light-beam {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                110deg,
+                transparent 25%,
+                rgba(255, 215, 0, 0.15) 42%,
+                rgba(255, 255, 255, 0.5) 50%,
+                rgba(255, 215, 0, 0.2) 58%,
+                transparent 75%
+            );
+            transform: translateX(-150%);
+            pointer-events: none;
+            z-index: 3;
+            animation: course-beam-sweep 6.5s infinite cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .course-card:nth-child(1) .course-light-beam { animation-delay: 0s; }
+        .course-card:nth-child(2) .course-light-beam { animation-delay: 1.1s; }
+        .course-card:nth-child(3) .course-light-beam { animation-delay: 2.2s; }
+        .course-card:nth-child(4) .course-light-beam { animation-delay: 3.3s; }
+        .course-card:nth-child(5) .course-light-beam { animation-delay: 4.4s; }
+        .course-card:nth-child(6) .course-light-beam { animation-delay: 5.5s; }
+
+        @keyframes course-beam-sweep {
+            0% { transform: translateX(-150%); }
+            30%, 100% { transform: translateX(150%); }
+        }
+
+        /* Huy hiệu phát sáng ở góc trên của ảnh */
+        .course-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            z-index: 4;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: rgba(8, 6, 0, 0.82);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 215, 0, 0.55);
+            color: #FFD700;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.6), 0 0 18px rgba(255, 215, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .course-card:hover .course-badge {
+            border-color: #FFD700;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7), 0 0 25px rgba(255, 215, 0, 0.6);
+            transform: scale(1.05);
+        }
+
+        /* Nội dung chi tiết của khóa học */
+        .course-body {
+            padding: 26px 28px 28px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            z-index: 2;
+        }
+
+        .title-vi {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.42rem;
+            font-weight: 800;
+            color: #FFFFFF;
+            letter-spacing: -0.01em;
+            margin-bottom: 4px;
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9), 0 0 20px rgba(255, 215, 0, 0.35);
+        }
+
+        .title-en {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: #FFD700;
+            letter-spacing: 0.04em;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            opacity: 0.92;
+        }
+
+        .course-body p {
+            color: #D5DFED;
+            font-size: 0.92rem;
+            line-height: 1.68;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .course-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255, 215, 0, 0.15);
+            margin-top: auto;
+        }
+
+        .course-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: #E6DFCC;
+            font-size: 0.76rem;
+            font-weight: 600;
+        }
+
+        .course-tag i {
+            color: #5AFFA7;
+            font-size: 0.85rem;
+            filter: drop-shadow(0 0 8px rgba(90, 255, 167, 0.6));
+        }
+
+        .course-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 18px;
+            border-radius: 12px;
+            background: rgba(255, 215, 0, 0.16);
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            color: #FFFFFF;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-decoration: none !important;
+            transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .course-btn:hover,
+        .course-btn:focus-visible {
+            background: linear-gradient(135deg, #FFD700, #FFAA00);
+            color: #080600;
+            font-weight: 800;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.7);
+            transform: translateY(-2px);
+            outline: none;
+        }
+
+        @media (max-width: 960px) {
+            .zoom-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+        }
+
+        /* ===== CLASSROOM EXPERIENCE GALLERY ===== */
+        .leo-classroom-gallery {
+            padding-top: 150px;
+            position: relative;
+        }
+
+        .leo-classroom-heading {
+            max-width: 780px;
+            margin: 0 auto 52px;
+            text-align: center;
+        }
+
+        .leo-classroom-overline {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+            color: #FFD95A;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+        }
+
+        .leo-classroom-overline::before,
+        .leo-classroom-overline::after {
+            content: '';
+            width: 34px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #FFD700);
+        }
+
+        .leo-classroom-overline::after { transform: scaleX(-1); }
+
+        .leo-classroom-title {
+            margin-bottom: 12px;
+            color: #FFFFFF;
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.3rem);
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            line-height: 1.12;
+            text-transform: uppercase;
+        }
+
+        .leo-classroom-title span {
+            color: #FFD700;
+            text-shadow: 0 0 24px rgba(255, 215, 0, 0.26);
+        }
+
+        .leo-classroom-subtitle {
+            color: #B9AE91;
+            font-size: 1.08rem;
+            line-height: 1.75;
+        }
+
+        .leo-classroom-shell {
+            position: relative;
+            padding: 16px 0 4px;
+            outline: none;
+        }
+
+        .leo-classroom-shell:focus-visible {
+            outline: 2px solid #FFD700;
+            outline-offset: 8px;
+            border-radius: 30px;
+        }
+
+        .leo-classroom-viewport {
+            position: relative;
+            overflow: hidden;
+            padding: 30px 0 34px;
+            cursor: grab;
+            touch-action: pan-y;
+            user-select: none;
+        }
+
+        .leo-classroom-viewport.is-dragging { cursor: grabbing; }
+
+        .leo-classroom-track {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            will-change: transform;
+            transition: transform 0.76s cubic-bezier(0.22, 0.8, 0.2, 1);
+        }
+
+        .leo-classroom-viewport.is-dragging .leo-classroom-track { transition: none; }
+
+        .leo-classroom-slide {
+            position: relative;
+            flex: 0 0 72%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            border: 1px solid rgba(255, 215, 0, 0.22);
+            border-radius: 26px;
+            background:
+                linear-gradient(110deg, transparent 30%, rgba(255, 215, 0, 0.1) 48%, transparent 66%),
+                #100D03;
+            box-shadow: 0 26px 70px rgba(0, 0, 0, 0.68);
+            opacity: 0.35;
+            transform: scale(0.9);
+            transition:
+                transform 0.72s cubic-bezier(0.22, 0.8, 0.2, 1),
+                opacity 0.72s ease,
+                border-color 0.38s ease,
+                box-shadow 0.38s ease;
+        }
+
+        .leo-classroom-slide::before {
+            content: '';
+            position: absolute;
+            z-index: 0;
+            inset: 0;
+            background: linear-gradient(105deg, #0D0B04 25%, #2B2207 44%, #0D0B04 63%);
+            background-size: 220% 100%;
+            animation: classroom-skeleton 1.8s linear infinite;
+            transition: opacity 0.45s ease;
+        }
+
+        .leo-classroom-slide.is-loaded::before { opacity: 0; }
+
+        .leo-classroom-slide::after {
+            content: '';
+            position: absolute;
+            z-index: 2;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 34%, rgba(4, 3, 0, 0.15) 53%, rgba(4, 3, 0, 0.95) 100%);
+            pointer-events: none;
+        }
+
+        .leo-classroom-slide.is-active {
+            z-index: 3;
+            border-color: rgba(255, 215, 0, 0.72);
+            box-shadow:
+                0 34px 88px rgba(0, 0, 0, 0.82),
+                0 0 42px rgba(255, 215, 0, 0.17),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .leo-classroom-slide.is-active::after {
+            background:
+                linear-gradient(180deg, transparent 34%, rgba(4, 3, 0, 0.12) 54%, rgba(4, 3, 0, 0.96) 100%),
+                linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.08), transparent);
+        }
+
+        .leo-classroom-image {
+            position: absolute;
+            z-index: 1;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.45s ease, transform 6.2s ease;
+        }
+
+        .leo-classroom-slide.is-loaded .leo-classroom-image { opacity: 1; }
+        .leo-classroom-slide.is-active .leo-classroom-image { transform: scale(1.045); }
+
+        .leo-classroom-slide-content {
+            position: absolute;
+            z-index: 4;
+            right: 32px;
+            bottom: 27px;
+            left: 32px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: end;
+            gap: 24px;
+            color: #FFFFFF;
+            transition: transform 0.36s ease;
+        }
+
+        .leo-classroom-slide.is-active:hover .leo-classroom-slide-content { transform: translateY(-4px); }
+
+        .leo-classroom-tag {
+            display: inline-flex;
+            width: fit-content;
+            margin-bottom: 9px;
+            padding: 5px 10px;
+            border: 1px solid rgba(255, 215, 0, 0.58);
+            border-radius: 999px;
+            background: rgba(5, 4, 0, 0.65);
+            color: #FFD700;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+        }
+
+        .leo-classroom-slide-title {
+            margin-bottom: 4px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.12rem, 2.8vw, 1.9rem);
+            line-height: 1.18;
+            text-shadow: 0 3px 18px rgba(0, 0, 0, 0.9);
+        }
+
+        .leo-classroom-slide-subtitle {
+            color: #E6DFCC;
+            font-size: 0.9rem;
+        }
+
+        .leo-classroom-course-link {
+            min-height: 42px;
+            padding: 10px 16px;
+            border: 1px solid rgba(255, 215, 0, 0.56);
+            border-radius: 999px;
+            background: rgba(6, 5, 0, 0.72);
+            color: #FFD700;
+            font: 700 0.7rem 'Orbitron', sans-serif;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        .leo-classroom-course-link:hover,
+        .leo-classroom-course-link:focus-visible {
+            background: #FFD700;
+            color: #090800;
+            box-shadow: 0 0 24px rgba(255, 215, 0, 0.36);
+            transform: translateY(-2px);
+        }
+
+        .leo-classroom-nav {
+            position: absolute;
+            z-index: 8;
+            top: 50%;
+            width: 50px;
+            height: 50px;
+            border: 1px solid rgba(255, 215, 0, 0.55);
+            border-radius: 50%;
+            background: rgba(7, 6, 1, 0.82);
+            color: #FFD700;
+            font-size: 1.15rem;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.62), 0 0 20px rgba(255, 215, 0, 0.12);
+            transform: translateY(-50%);
+            transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+        }
+
+        .leo-classroom-nav:hover,
+        .leo-classroom-nav:focus-visible {
+            background: #FFD700;
+            color: #090800;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.42);
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        .leo-classroom-nav--prev { left: 18px; }
+        .leo-classroom-nav--next { right: 18px; }
+
+        .leo-classroom-dots {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 9px;
+            min-height: 24px;
+            margin: 4px auto 20px;
+        }
+
+        .leo-classroom-dot {
+            width: 8px;
+            height: 8px;
+            padding: 0;
+            border: 0;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.26);
+            cursor: pointer;
+            transition: width 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .leo-classroom-dot.is-active {
+            width: 26px;
+            background: #FFD700;
+            box-shadow: 0 0 12px rgba(255, 215, 0, 0.68);
+        }
+
+        .leo-classroom-thumbnails {
+            display: flex;
+            gap: 10px;
+            width: fit-content;
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 5px 7px 9px;
+            overflow-x: auto;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 215, 0, 0.46) transparent;
+        }
+
+        .leo-classroom-thumbnail {
+            flex: 0 0 94px;
+            height: 55px;
+            overflow: hidden;
+            padding: 0;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 10px;
+            background: #0B0902;
+            opacity: 0.5;
+            cursor: pointer;
+            transition: opacity 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .leo-classroom-thumbnail:hover,
+        .leo-classroom-thumbnail.is-active {
+            border-color: #FFD700;
+            opacity: 1;
+            transform: translateY(-2px);
+            box-shadow: 0 0 16px rgba(255, 215, 0, 0.22);
+        }
+
+        .leo-classroom-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .leo-classroom-status {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        .course-card.is-gallery-highlight {
+            animation: classroom-card-highlight 1.25s ease both;
+        }
+
+        @keyframes classroom-skeleton {
+            to { background-position: -220% 0; }
+        }
+
+        @keyframes classroom-card-highlight {
+            0%, 100% { border-color: var(--glass-border); box-shadow: 0 30px 75px rgba(0,0,0,0.85), 0 0 55px rgba(255,215,0,0.15); }
+            45% { border-color: #FFD700; box-shadow: 0 24px 70px rgba(0,0,0,0.8), 0 0 48px rgba(255,215,0,0.64); }
+        }
+
+        @media (max-width: 1024px) {
+            .portal-levels-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .portal-card,
+            .portal-card:nth-child(4),
+            .portal-card:nth-child(5) { grid-column: auto; }
+            .portal-card:last-child { grid-column: 1 / -1; width: min(100%, 460px); justify-self: center; }
+            .leo-classroom-slide { flex-basis: 80%; }
+        }
+
         @media (max-width: 768px) {
+            html, body { max-width: 100%; overflow-x: clip; }
+            .bg-canvas { overflow: hidden; }
             .container { padding: 0 20px; }
             nav { 
-                padding: 14px 24px; 
+                padding: 14px 20px; 
                 margin: 16px auto; 
+            }
+            nav .logo {
+                gap: 8px;
+                font-size: clamp(1rem, 5vw, 1.3rem);
+                letter-spacing: 1px;
             }
             .nav-links {
                 display: none;
             }
+            #user-section { display: none; }
             .hamburger {
                 display: block;
+                flex-shrink: 0;
             }
             .hero { 
                 padding: 80px 0 100px; 
                 gap: 40px; 
                 flex-direction: column; 
                 text-align: center; 
+                overflow: clip;
             }
             .avatar-container { width: 240px; height: 240px; }
             .avatar { width: 240px; height: 240px; }
@@ -567,6 +2010,70 @@
                 max-width: 90%;
                 margin: 0 auto;
             }
+            .action-grid { grid-template-columns: minmax(0, 1fr); }
+            .action-btn { padding: 20px 18px; font-size: 1rem; }
+            .section-title { font-size: clamp(2rem, 9vw, 2.75rem); }
+            .section-subtitle { margin-bottom: 3.2rem; }
+            .portal-levels-grid { grid-template-columns: 1fr; gap: 20px; }
+            .portal-levels-grid::before { display: none; }
+            .portal-card,
+            .portal-card:last-child {
+                grid-column: auto;
+                width: 100%;
+                min-height: 540px;
+            }
+            .portal-visual { height: 300px; }
+            .portal-content { padding: 0 22px 26px; }
+            .leo-classroom-gallery { padding-top: 110px; }
+            .leo-classroom-heading { margin-bottom: 32px; }
+            .leo-classroom-subtitle { font-size: 0.96rem; }
+            .leo-classroom-slide {
+                flex-basis: calc(100% - 22px);
+                aspect-ratio: 4 / 5;
+                border-radius: 22px;
+            }
+            .leo-classroom-track { gap: 14px; }
+            .leo-classroom-slide-content {
+                right: 0;
+                bottom: 0;
+                left: 0;
+                grid-template-columns: 1fr;
+                gap: 13px;
+                padding: 62px 20px 18px;
+                background: linear-gradient(180deg, transparent, rgba(5, 4, 0, 0.92) 38%, #050400 100%);
+            }
+            .leo-classroom-tag { display: none; }
+            .leo-classroom-slide-subtitle { font-size: 0.82rem; }
+            .leo-classroom-course-link { width: fit-content; min-height: 40px; }
+            .leo-classroom-nav { top: 32%; width: 42px; height: 42px; }
+            .leo-classroom-nav--prev { left: 4px; }
+            .leo-classroom-nav--next { right: 4px; }
+            .leo-classroom-thumbnail { flex-basis: 78px; height: 48px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .portal-aura,
+            .portal-ring,
+            .portal-ring::after,
+            .portal-spark,
+            .beast-image,
+            .leo-classroom-slide::before,
+            .course-card.is-gallery-highlight,
+            .leo-ecosystem-aurora,
+            .leo-ecosystem-stars,
+            .leo-ecosystem-orbit::before,
+            .leo-ecosystem-orbit::after,
+            .leo-ecosystem-language,
+            .leo-ecosystem-card::before { animation: none !important; }
+            .portal-card,
+            .portal-card::after,
+            .portal-cta,
+            .leo-classroom-track,
+            .leo-classroom-slide,
+            .leo-classroom-image,
+            .leo-ecosystem-card,
+            .leo-ecosystem-cta { transition-duration: 0.01ms !important; }
+            .leo-ecosystem-fireworks { display: none; }
         }
     </style>
 </head>
@@ -627,6 +2134,207 @@
             <div id="mobile-user-section"></div>
         </div>
 
+                <!-- ===== LEO EDUCATION ECOSYSTEM BANNER - START ===== -->
+        <section id="leo-ecosystem" class="leo-ecosystem-banner" aria-labelledby="leo-ecosystem-group-title">
+            <canvas class="leo-ecosystem-fireworks" aria-hidden="true"></canvas>
+            <div class="leo-ecosystem-aurora leo-ecosystem-aurora--one"></div>
+            <div class="leo-ecosystem-aurora leo-ecosystem-aurora--two"></div>
+            <div class="leo-ecosystem-stars"></div>
+
+            <div class="leo-ecosystem-content">
+                <div id="leo-ecosystem-software" class="leo-ecosystem-software">
+                    <header class="leo-ecosystem-group-header">
+                        <div>
+                            <div class="leo-ecosystem-group-label"><i class="fas fa-crown" aria-hidden="true"></i> ENGLISH LEVEL JOURNEY</div>
+                            <h2 id="leo-ecosystem-group-title" class="leo-ecosystem-group-title">Hệ sinh thái tiếng Anh theo cấp độ</h2>
+                        </div>
+                        <p class="leo-ecosystem-group-copy">Mỗi cấp độ là một thế giới học tập riêng, đồng hành cùng học viên từ nền tảng đến giao tiếp tự tin.</p>
+                    </header>
+
+                    <div class="leo-ecosystem-level-grid">
+                        <article class="leo-ecosystem-card leo-ecosystem-card--starter">
+                            <div class="leo-ecosystem-preview">
+                                <img src="starter lion.png" alt="Sư tử vàng đại diện phần mềm Lion Starter" loading="eager">
+                                <span class="leo-ecosystem-preview-badge"><i class="fas fa-paw" aria-hidden="true"></i> STARTER</span>
+                            </div>
+                            <div class="leo-ecosystem-card-body">
+                                <h3 class="leo-ecosystem-card-title">Lion Starter</h3>
+                                <p class="leo-ecosystem-card-description">Khởi đầu hành trình tiếng Anh với kiến thức nền tảng, hình ảnh trực quan và hoạt động vui nhộn.</p>
+                                <div class="leo-ecosystem-card-footer">
+                                    <span class="leo-ecosystem-live">Đang giảng dạy</span>
+                                    <a class="leo-ecosystem-link" href="https://lion-starter-leoenglish.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Mở lớp Lion Starter trong tab mới">Vào lớp Starter <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="leo-ecosystem-card leo-ecosystem-card--beginner">
+                            <div class="leo-ecosystem-preview">
+                                <img src="beginner unicorn.png" alt="Kỳ lân phát sáng đại diện phần mềm Unicorn Beginner" loading="eager">
+                                <span class="leo-ecosystem-preview-badge"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> BEGINNER</span>
+                            </div>
+                            <div class="leo-ecosystem-card-body">
+                                <h3 class="leo-ecosystem-card-title">Unicorn Beginner</h3>
+                                <p class="leo-ecosystem-card-description">Xây dựng vốn từ, mẫu câu và khả năng giao tiếp tiếng Anh cơ bản.</p>
+                                <div class="leo-ecosystem-card-footer">
+                                    <span class="leo-ecosystem-live">Đang giảng dạy</span>
+                                    <a class="leo-ecosystem-link" href="https://unicorn-beginner-leoenglish.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Mở lớp Unicorn Beginner trong tab mới">Vào lớp Beginner <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="leo-ecosystem-card leo-ecosystem-card--elementary">
+                            <div class="leo-ecosystem-preview">
+                                <img src="elementary tiger.png" alt="Bạch hổ đại diện phần mềm White Tiger Elementary" loading="eager">
+                                <span class="leo-ecosystem-preview-badge"><i class="fas fa-bolt" aria-hidden="true"></i> ELEMENTARY</span>
+                            </div>
+                            <div class="leo-ecosystem-card-body">
+                                <h3 class="leo-ecosystem-card-title">White Tiger Elementary</h3>
+                                <p class="leo-ecosystem-card-description">Phát triển từ vựng, ngữ pháp, nghe nói và phản xạ giao tiếp ở cấp độ Elementary.</p>
+                                <div class="leo-ecosystem-card-footer">
+                                    <span class="leo-ecosystem-live">Đang giảng dạy</span>
+                                    <a class="leo-ecosystem-link" href="https://web-elementary-white-tiger.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Mở lớp White Tiger Elementary trong tab mới">Vào lớp Elementary <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="leo-ecosystem-card leo-ecosystem-card--preinter">
+                            <div class="leo-ecosystem-preview">
+                                <img src="pre inter nine tail fox.png" alt="Thần thú đại diện phần mềm Pre-Intermediate VIP" loading="eager">
+                                <span class="leo-ecosystem-preview-badge"><i class="fas fa-gem" aria-hidden="true"></i> PRE-INTERMEDIATE VIP</span>
+                            </div>
+                            <div class="leo-ecosystem-card-body">
+                                <h3 class="leo-ecosystem-card-title">Pre-Intermediate VIP</h3>
+                                <p class="leo-ecosystem-card-description">Nâng cao phản xạ giao tiếp, khả năng sử dụng câu và sự tự tin trong những tình huống thực tế.</p>
+                                <div class="leo-ecosystem-card-footer">
+                                    <span class="leo-ecosystem-live">Đang giảng dạy</span>
+                                    <a class="leo-ecosystem-link" href="https://pre-inter-vip-leoenglish.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Mở lớp Pre-Intermediate VIP trong tab mới">Vào lớp Pre-Intermediate <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- DIVIDER GIỮA 2 PHẦN -->
+                    <div class="leo-ecosystem-divider"></div>
+
+                    <!-- ===== PHẦN GIAO DIỆN CHO APP DỄ XEM HƠN (SONG NGỮ VIỆT - ANH) ===== -->
+                    <header id="app-view-levels" class="leo-ecosystem-group-header">
+                        <div>
+                            <div class="leo-ecosystem-group-label">
+                                <i class="fas fa-mobile-screen-button" aria-hidden="true"></i> MOBILE &amp; APP INTERFACE • GIAO DIỆN TỐI ƯU CHO APP
+                            </div>
+                            <h2 class="leo-ecosystem-group-title">
+                                Giao Diện Cho App Dễ Xem Hơn
+                                <span class="leo-ecosystem-group-sub">• Simplified App View</span>
+                            </h2>
+                        </div>
+                        <p class="leo-ecosystem-group-copy">
+                            Phiên bản giao diện tinh gọn, tải nhanh và trực quan giúp học viên dễ dàng theo dõi bài học trên điện thoại và ứng dụng.<br>
+                            <span style="font-size: 0.88em; color: #D5DFED; opacity: 0.85;">Streamlined, fast-loading, and mobile-friendly interface designed for seamless study on smartphones and apps.</span>
+                        </p>
+                    </header>
+
+                    <div class="leo-ecosystem-app-grid">
+                        <!-- LEVEL 01: STARTER -->
+                        <a href="https://leoenglish-level-starter.vercel.app" target="_blank" rel="noopener noreferrer" class="leo-ecosystem-app-card leo-ecosystem-app-card--starter" aria-label="Mở giao diện App Starter trong tab mới">
+                            <div class="leo-ecosystem-app-card-top">
+                                <div class="leo-ecosystem-app-icon">
+                                    <i class="fas fa-seedling" aria-hidden="true"></i>
+                                </div>
+                                <span class="leo-ecosystem-app-badge">LEVEL 01</span>
+                            </div>
+                            <h3 class="leo-ecosystem-app-title">
+                                STARTER
+                                <span>Giao diện App Cơ bản</span>
+                            </h3>
+                            <p class="leo-ecosystem-app-desc">
+                                Xây dựng nền tảng tiếng Anh từ những kiến thức cơ bản nhất với phương pháp học vui vẻ.
+                                <small>Build English foundation from the basics with engaging, visual lessons.</small>
+                            </p>
+                            <div class="leo-ecosystem-app-meta">
+                                <i class="fas fa-layer-group" aria-hidden="true"></i> 24 Units • 80+ Bài học
+                            </div>
+                            <span class="leo-ecosystem-app-btn">
+                                Mở Giao Diện App • Open App <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            </span>
+                        </a>
+
+                        <!-- LEVEL 02: BEGINNER -->
+                        <a href="https://leoenglish-level-beginner.vercel.app" target="_blank" rel="noopener noreferrer" class="leo-ecosystem-app-card leo-ecosystem-app-card--beginner" aria-label="Mở giao diện App Beginner trong tab mới">
+                            <div class="leo-ecosystem-app-card-top">
+                                <div class="leo-ecosystem-app-icon">
+                                    <i class="fas fa-book-open-reader" aria-hidden="true"></i>
+                                </div>
+                                <span class="leo-ecosystem-app-badge">LEVEL 02</span>
+                            </div>
+                            <h3 class="leo-ecosystem-app-title">
+                                BEGINNER
+                                <span>Giao diện App Sơ cấp</span>
+                            </h3>
+                            <p class="leo-ecosystem-app-desc">
+                                Phát triển kỹ năng giao tiếp cơ bản trong các tình huống thực tế hàng ngày.
+                                <small>Develop essential everyday conversation and practical speaking skills.</small>
+                            </p>
+                            <div class="leo-ecosystem-app-meta">
+                                <i class="fas fa-layer-group" aria-hidden="true"></i> 24 Units • 80+ Bài học
+                            </div>
+                            <span class="leo-ecosystem-app-btn">
+                                Mở Giao Diện App • Open App <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            </span>
+                        </a>
+
+                        <!-- LEVEL 03: PRE-INTERMEDIATE -->
+                        <a href="https://leoenglish-level-preintermediate.vercel.app" target="_blank" rel="noopener noreferrer" class="leo-ecosystem-app-card leo-ecosystem-app-card--preinter" aria-label="Mở giao diện App Pre-Intermediate trong tab mới">
+                            <div class="leo-ecosystem-app-card-top">
+                                <div class="leo-ecosystem-app-icon">
+                                    <i class="fas fa-chart-line" aria-hidden="true"></i>
+                                </div>
+                                <span class="leo-ecosystem-app-badge">LEVEL 03</span>
+                            </div>
+                            <h3 class="leo-ecosystem-app-title">
+                                PRE-INTERMEDIATE
+                                <span>Giao diện App Tiền trung cấp</span>
+                            </h3>
+                            <p class="leo-ecosystem-app-desc">
+                                Củng cố ngữ pháp và mở rộng vốn từ vựng để giao tiếp tự tin hơn.
+                                <small>Strengthen core grammar structures and expand conversational vocabulary.</small>
+                            </p>
+                            <div class="leo-ecosystem-app-meta">
+                                <i class="fas fa-layer-group" aria-hidden="true"></i> 24 Units • 100+ Bài học
+                            </div>
+                            <span class="leo-ecosystem-app-btn">
+                                Mở Giao Diện App • Open App <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            </span>
+                        </a>
+
+                        <!-- LEVEL 04: INTERMEDIATE -->
+                        <a href="https://leoenglish-level-intermediate.vercel.app" target="_blank" rel="noopener noreferrer" class="leo-ecosystem-app-card leo-ecosystem-app-card--inter" aria-label="Mở giao diện App Intermediate trong tab mới">
+                            <div class="leo-ecosystem-app-card-top">
+                                <div class="leo-ecosystem-app-icon">
+                                    <i class="fas fa-trophy" aria-hidden="true"></i>
+                                </div>
+                                <span class="leo-ecosystem-app-badge">LEVEL 04</span>
+                            </div>
+                            <h3 class="leo-ecosystem-app-title">
+                                INTERMEDIATE
+                                <span>Giao diện App Trung cấp</span>
+                            </h3>
+                            <p class="leo-ecosystem-app-desc">
+                                Hoàn thiện kỹ năng, giao tiếp lưu loát và sẵn sàng cho các kỳ thi quốc tế.
+                                <small>Master communicative fluency and prepare for international tests.</small>
+                            </p>
+                            <div class="leo-ecosystem-app-meta">
+                                <i class="fas fa-layer-group" aria-hidden="true"></i> 24 Units • 120+ Bài học
+                            </div>
+                            <span class="leo-ecosystem-app-btn">
+                                Mở Giao Diện App • Open App <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ===== LEO EDUCATION ECOSYSTEM BANNER - END ===== -->
+
         <div class="hero">
             <div class="avatar-container">
                 <div class="glow-ring"></div>
@@ -644,136 +2352,250 @@
 
         <section id="levels" class="levels">
             <div class="container">
-                <h2 class="section-title">Các Cấp Độ Học Tập</h2>
-                <p class="section-subtitle">Chọn lộ trình phù hợp với trình độ hiện tại và mục tiêu của bạn</p>
-                
-                <div class="levels-grid">
-                    <a href="https://leoenglish-level-starter.vercel.app" target="_blank" rel="noopener noreferrer" class="level-card">
-                        <div class="fireflies"></div>
-                        <div class="level-header">
-                            <div class="level-icon"><i class="fas fa-seedling"></i></div>
-                            <h3 style="font-family: 'Orbitron', sans-serif; font-size: 1.7rem; letter-spacing: 2px; color: white;">STARTER</h3>
+                <div class="level-journey-label">LEO ENGLISH • MAGICAL LEARNING JOURNEY</div>
+                <h2 class="section-title">Chọn Cổng – Bắt Đầu Hành Trình</h2>
+                <p class="section-subtitle">5 cấp độ • 5 thần thú • Một mục tiêu: Làm chủ tiếng Anh</p>
+                 
+                <div class="levels-grid portal-levels-grid">
+                    <a href="https://lion-starter-leoenglish.vercel.app/" target="_blank" rel="noopener noreferrer" class="level-card portal-card level-starter" aria-label="Khám phá cấp độ Starter">
+                        <span class="portal-badge">LEVEL 01</span>
+                        <div class="portal-visual">
+                            <span class="portal-aura"></span>
+                            <span class="portal-ring"></span>
+                            <span class="portal-spark"></span><span class="portal-spark"></span><span class="portal-spark"></span>
+                            <img class="beast-image" src="starter lion.png" alt="Sư tử hộ mệnh cho cấp độ Starter của Leo English" loading="lazy" decoding="async">
                         </div>
-                        <div class="level-body">
-                            <p>Xây dựng nền tảng tiếng Anh từ những kiến thức cơ bản nhất với phương pháp học vui vẻ.</p>
-                            <div style="margin-top: auto; padding-top: 20px; font-size: 0.95rem; color: #E6DFCC;">24 Units • 80+ Bài học</div>
-                        </div>
-                    </a>
-
-                    <a href="https://leoenglish-level-beginner.vercel.app" target="_blank" rel="noopener noreferrer" class="level-card">
-                        <div class="fireflies"></div>
-                        <div class="level-header">
-                            <div class="level-icon"><i class="fas fa-baby"></i></div>
-                            <h3 style="font-family: 'Orbitron', sans-serif; font-size: 1.7rem; letter-spacing: 2px; color: white;">BEGINNER</h3>
-                        </div>
-                        <div class="level-body">
-                            <p>Phát triển kỹ năng giao tiếp cơ bản trong các tình huống thực tế hàng ngày.</p>
-                            <div style="margin-top: auto; padding-top: 20px; font-size: 0.95rem; color: #E6DFCC;">24 Units • 80+ Bài học</div>
+                        <div class="portal-content">
+                            <span class="portal-kicker">Begin Your Journey</span>
+                            <h3>STARTER</h3>
+                            <p>Xây dựng nền tảng tiếng Anh từ những kiến thức đầu tiên.</p>
+                            <span class="portal-cta">KHÁM PHÁ STARTER&nbsp; →</span>
                         </div>
                     </a>
 
-                    <a href="https://leoenglish-level-preintermediate.vercel.app" target="_blank" rel="noopener noreferrer" class="level-card">
-                        <div class="fireflies"></div>
-                        <div class="level-header">
-                            <div class="level-icon"><i class="fas fa-chart-line"></i></div>
-                            <h3 style="font-family: 'Orbitron', sans-serif; font-size: 1.7rem; letter-spacing: 2px; color: white;">PRE-INTERMEDIATE</h3>
+                    <a href="https://unicorn-beginner-leoenglish.vercel.app/" target="_blank" rel="noopener noreferrer" class="level-card portal-card level-beginner" aria-label="Khám phá cấp độ Beginner">
+                        <span class="portal-badge">LEVEL 02</span>
+                        <div class="portal-visual">
+                            <span class="portal-aura"></span>
+                            <span class="portal-ring"></span>
+                            <span class="portal-spark"></span><span class="portal-spark"></span><span class="portal-spark"></span>
+                            <img class="beast-image" src="beginner unicorn.png" alt="Kỳ lân hộ mệnh cho cấp độ Beginner của Leo English" loading="lazy" decoding="async">
                         </div>
-                        <div class="level-body">
-                            <p>Củng cố ngữ pháp và mở rộng vốn từ vựng để giao tiếp tự tin hơn.</p>
-                            <div style="margin-top: auto; padding-top: 20px; font-size: 0.95rem; color: #E6DFCC;">24 Units • 100+ Bài học</div>
+                        <div class="portal-content">
+                            <span class="portal-kicker">Build Your Foundation</span>
+                            <h3>BEGINNER</h3>
+                            <p>Phát triển vốn từ và giao tiếp trong những tình huống quen thuộc.</p>
+                            <span class="portal-cta">KHÁM PHÁ BEGINNER&nbsp; →</span>
                         </div>
                     </a>
 
-                    <a href="https://leoenglish-level-intermediate.vercel.app" target="_blank" rel="noopener noreferrer" class="level-card">
-                        <div class="fireflies"></div>
-                        <div class="level-header">
-                            <div class="level-icon"><i class="fas fa-trophy"></i></div>
-                            <h3 style="font-family: 'Orbitron', sans-serif; font-size: 1.7rem; letter-spacing: 2px; color: white;">INTERMEDIATE</h3>
+                    <a href="https://web-elementary-white-tiger.vercel.app/" target="_blank" rel="noopener noreferrer" class="level-card portal-card level-elementary" aria-label="Khám phá cấp độ Elementary">
+                        <span class="portal-badge">LEVEL 03</span>
+                        <div class="portal-visual">
+                            <span class="portal-aura"></span>
+                            <span class="portal-ring"></span>
+                            <span class="portal-spark"></span><span class="portal-spark"></span><span class="portal-spark"></span>
+                            <img class="beast-image" src="elementary tiger.png" alt="Bạch hổ hộ mệnh cho cấp độ Elementary của Leo English" loading="lazy" decoding="async">
                         </div>
-                        <div class="level-body">
-                            <p>Hoàn thiện kỹ năng, giao tiếp lưu loát và sẵn sàng cho các kỳ thi quốc tế.</p>
-                            <div style="margin-top: auto; padding-top: 20px; font-size: 0.95rem; color: #E6DFCC;">24 Units • 120+ Bài học</div>
+                        <div class="portal-content">
+                            <span class="portal-kicker">Expand Your Skills</span>
+                            <h3>ELEMENTARY</h3>
+                            <p>Mở rộng ngữ pháp, từ vựng và phản xạ giao tiếp hàng ngày.</p>
+                            <span class="portal-cta">KHÁM PHÁ ELEMENTARY&nbsp; →</span>
+                        </div>
+                    </a>
+
+                    <a href="https://pre-inter-vip-leoenglish.vercel.app/" target="_blank" rel="noopener noreferrer" class="level-card portal-card level-pre-intermediate" aria-label="Khám phá cấp độ Pre-Intermediate">
+                        <span class="portal-badge">LEVEL 04</span>
+                        <div class="portal-visual">
+                            <span class="portal-aura"></span>
+                            <span class="portal-ring"></span>
+                            <span class="portal-spark"></span><span class="portal-spark"></span><span class="portal-spark"></span>
+                            <img class="beast-image" src="pre inter nine tail fox.png" alt="Cửu vĩ hồ hộ mệnh cho cấp độ Pre-Intermediate của Leo English" loading="lazy" decoding="async">
+                        </div>
+                        <div class="portal-content">
+                            <span class="portal-kicker">Unlock Your Potential</span>
+                            <h3>PRE-INTERMEDIATE</h3>
+                            <p>Nâng cấp khả năng diễn đạt và sử dụng tiếng Anh tự nhiên hơn.</p>
+                            <span class="portal-cta">KHÁM PHÁ PRE-INTERMEDIATE&nbsp; →</span>
+                        </div>
+                    </a>
+
+                    <a href="https://leoenglish-level-intermediate.vercel.app" target="_blank" rel="noopener noreferrer" class="level-card portal-card level-intermediate" aria-label="Khám phá cấp độ Intermediate">
+                        <span class="portal-badge">LEVEL 05</span>
+                        <div class="portal-visual">
+                            <span class="portal-aura"></span>
+                            <span class="portal-ring"></span>
+                            <span class="portal-spark"></span><span class="portal-spark"></span><span class="portal-spark"></span>
+                            <img class="beast-image" src="inter mediate phoenix.png" alt="Phượng hoàng hộ mệnh cho cấp độ Intermediate của Leo English" loading="lazy" decoding="async">
+                        </div>
+                        <div class="portal-content">
+                            <span class="portal-kicker">Master Your Communication</span>
+                            <h3>INTERMEDIATE</h3>
+                            <p>Hoàn thiện kỹ năng để giao tiếp tiếng Anh tự tin và linh hoạt.</p>
+                            <span class="portal-cta">KHÁM PHÁ INTERMEDIATE&nbsp; →</span>
                         </div>
                     </a>
                 </div>
             </div>
         </section>
 
-        <section class="zoom-courses" style="padding-top: 140px;">
+        <!-- ===== CLASSROOM EXPERIENCE GALLERY - START ===== -->
+        <section id="classroom-gallery" class="leo-classroom-gallery leo-classroom-reveal" aria-labelledby="classroom-gallery-title">
             <div class="container">
-                <h2 class="section-title" style="margin-bottom: 2.2rem;">Khóa Học Online Qua Zoom</h2>
-                <p class="section-subtitle">Các lớp học trực tuyến tương tác cao với giáo viên giàu kinh nghiệm</p>
+                <header class="leo-classroom-heading">
+                    <div class="leo-classroom-overline">LEO ENGLISH • CLASS MOMENTS</div>
+                    <h2 id="classroom-gallery-title" class="leo-classroom-title">Không Gian <span>Học Tập</span></h2>
+                    <p class="leo-classroom-subtitle">Khám phá những khoảnh khắc học tập, tương tác và phát triển cùng cộng đồng học viên Leo English.</p>
+                </header>
+
+                <div class="leo-classroom-shell" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Khoảnh khắc lớp học Leo English">
+                    <div class="leo-classroom-viewport">
+                        <div id="leoClassroomTrack" class="leo-classroom-track"></div>
+                        <button class="leo-classroom-nav leo-classroom-nav--prev" type="button" aria-label="Xem ảnh lớp học trước">
+                            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                        </button>
+                        <button class="leo-classroom-nav leo-classroom-nav--next" type="button" aria-label="Xem ảnh lớp học tiếp theo">
+                            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <div id="leoClassroomDots" class="leo-classroom-dots" role="tablist" aria-label="Chọn ảnh lớp học"></div>
+                    <div id="leoClassroomThumbnails" class="leo-classroom-thumbnails" aria-label="Ảnh thu nhỏ lớp học"></div>
+                    <p id="leoClassroomStatus" class="leo-classroom-status" aria-live="polite"></p>
+                </div>
+            </div>
+        </section>
+        <!-- ===== CLASSROOM EXPERIENCE GALLERY - END ===== -->
+
+        <section id="zoom-courses" class="zoom-courses" style="padding-top: 140px;">
+            <div class="container">
+                <h2 class="section-title" style="margin-bottom: 1.2rem;">Khóa Học Online Qua Zoom</h2>
+                <p class="section-subtitle">Các lớp học trực tuyến tương tác cao với giáo viên giàu kinh nghiệm • Interactive Online Classes</p>
                 
                 <div class="zoom-grid">
+                    <!-- LỚP 1: LỚP KÈM 1:1 -->
                     <div class="course-card">
-                        <div class="fireflies"></div>
-                        <div class="course-header">
-                            <div class="course-icon"><i class="fas fa-user-graduate"></i></div>
+                        <div class="course-media">
+                            <img src="anh-6-lop/lop-kem-1-1.png" alt="Lớp kèm 1:1 - One-on-One Private Tutoring" loading="eager">
+                            <div class="course-light-beam"></div>
+                            <div class="course-glow-overlay"></div>
+                            <span class="course-badge"><i class="fas fa-user-graduate"></i> 1:1 PRIVATE VIP</span>
                         </div>
                         <div class="course-body">
                             <div class="title-vi">Lớp kèm 1:1</div>
                             <div class="title-en">One-on-One Private Tutoring</div>
                             <p>Học tập cá nhân hóa theo mục tiêu riêng, tiến độ nhanh và linh hoạt lịch học.</p>
+                            <div class="course-footer">
+                                <span class="course-tag"><i class="fas fa-circle-check"></i> Học kèm trực tuyến qua Zoom</span>
+                                <a href="https://zalo.me/0799713094" target="_blank" rel="noopener noreferrer" class="course-btn">
+                                    Đăng ký tư vấn <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
                         </div>
                     </div>
 
+                    <!-- LỚP 2: LỚP ANH VĂN GIAO TIẾP -->
                     <div class="course-card">
-                        <div class="fireflies"></div>
-                        <div class="course-header">
-                            <div class="course-icon"><i class="fas fa-comments"></i></div>
+                        <div class="course-media">
+                            <img src="anh-6-lop/lop-giao-tiep.png" alt="Lớp Anh văn giao tiếp - English Communication Course" loading="eager">
+                            <div class="course-light-beam"></div>
+                            <div class="course-glow-overlay"></div>
+                            <span class="course-badge"><i class="fas fa-comments"></i> COMMUNICATION</span>
                         </div>
                         <div class="course-body">
                             <div class="title-vi">Lớp Anh văn giao tiếp</div>
                             <div class="title-en">English Communication Course</div>
                             <p>Phát triển kỹ năng nghe-nói tự tin qua các tình huống thực tế hàng ngày.</p>
+                            <div class="course-footer">
+                                <span class="course-tag"><i class="fas fa-circle-check"></i> Phản xạ giao tiếp thực tế</span>
+                                <a href="https://zalo.me/0799713094" target="_blank" rel="noopener noreferrer" class="course-btn">
+                                    Đăng ký tư vấn <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
                         </div>
                     </div>
 
+                    <!-- LỚP 3: LỚP IELTS -->
                     <div class="course-card">
-                        <div class="fireflies"></div>
-                        <div class="course-header">
-                            <div class="course-icon"><i class="fas fa-chart-bar"></i></div>
+                        <div class="course-media">
+                            <img src="anh-6-lop/lop-ielts.png" alt="Lớp IELTS - IELTS Preparation Course" loading="eager">
+                            <div class="course-light-beam"></div>
+                            <div class="course-glow-overlay"></div>
+                            <span class="course-badge"><i class="fas fa-chart-line"></i> IELTS MASTERY</span>
                         </div>
                         <div class="course-body">
                             <div class="title-vi">Lớp IELTS</div>
                             <div class="title-en">IELTS Preparation Course</div>
                             <p>Chuẩn bị toàn diện cho kỳ thi IELTS với chiến lược và luyện tập chuyên sâu.</p>
+                            <div class="course-footer">
+                                <span class="course-tag"><i class="fas fa-circle-check"></i> Lộ trình cá nhân hóa Band 6.5+</span>
+                                <a href="https://zalo.me/0799713094" target="_blank" rel="noopener noreferrer" class="course-btn">
+                                    Đăng ký tư vấn <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
                         </div>
                     </div>
 
+                    <!-- LỚP 4: LỚP TOEIC -->
                     <div class="course-card">
-                        <div class="fireflies"></div>
-                        <div class="course-header">
-                            <div class="course-icon"><i class="fas fa-briefcase"></i></div>
+                        <div class="course-media">
+                            <img src="anh-6-lop/lop-toeic.png" alt="Lớp TOEIC - TOEIC Preparation Course" loading="eager">
+                            <div class="course-light-beam"></div>
+                            <div class="course-glow-overlay"></div>
+                            <span class="course-badge"><i class="fas fa-briefcase"></i> TOEIC TARGET</span>
                         </div>
                         <div class="course-body">
                             <div class="title-vi">Lớp TOEIC</div>
                             <div class="title-en">TOEIC Preparation Course</div>
                             <p>Luyện thi TOEIC tập trung Listening &amp; Reading cho mục tiêu công việc.</p>
+                            <div class="course-footer">
+                                <span class="course-tag"><i class="fas fa-circle-check"></i> Mục tiêu 650+ / 800+ Điểm</span>
+                                <a href="https://zalo.me/0799713094" target="_blank" rel="noopener noreferrer" class="course-btn">
+                                    Đăng ký tư vấn <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
                         </div>
                     </div>
 
+                    <!-- LỚP 5: LUYỆN THPT -->
                     <div class="course-card">
-                        <div class="fireflies"></div>
-                        <div class="course-header">
-                            <div class="course-icon"><i class="fas fa-school"></i></div>
+                        <div class="course-media">
+                            <img src="anh-6-lop/lop-thpt.png" alt="Luyện THPT - High School Exam Preparation" loading="eager">
+                            <div class="course-light-beam"></div>
+                            <div class="course-glow-overlay"></div>
+                            <span class="course-badge"><i class="fas fa-school"></i> LUYỆN THI THPT</span>
                         </div>
                         <div class="course-body">
                             <div class="title-vi">Luyện THPT</div>
                             <div class="title-en">High School Exam Preparation</div>
                             <p>Ôn luyện tiếng Anh thi tốt nghiệp THPT và đại học với đề thi thực tế.</p>
+                            <div class="course-footer">
+                                <span class="course-tag"><i class="fas fa-circle-check"></i> Chinh phục 9+ Đại Học</span>
+                                <a href="https://zalo.me/0799713094" target="_blank" rel="noopener noreferrer" class="course-btn">
+                                    Đăng ký tư vấn <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
                         </div>
                     </div>
 
+                    <!-- LỚP 6: LỚP HỌC CỘNG ĐỒNG -->
                     <div class="course-card">
-                        <div class="fireflies"></div>
-                        <div class="course-header">
-                            <div class="course-icon"><i class="fas fa-users"></i></div>
+                        <div class="course-media">
+                            <img src="anh-6-lop/lop-cong-dong.png" alt="Lớp học Cộng Đồng - Community English Class" loading="eager">
+                            <div class="course-light-beam"></div>
+                            <div class="course-glow-overlay"></div>
+                            <span class="course-badge"><i class="fas fa-users"></i> COMMUNITY</span>
                         </div>
                         <div class="course-body">
                             <div class="title-vi">Lớp học Cộng Đồng</div>
                             <div class="title-en">Community English Class</div>
                             <p>Học nhóm sôi nổi, thực hành giao tiếp và xây dựng cộng đồng học tiếng Anh.</p>
+                            <div class="course-footer">
+                                <span class="course-tag"><i class="fas fa-circle-check"></i> Giao lưu &amp; Thực hành tuần</span>
+                                <a href="https://zalo.me/0799713094" target="_blank" rel="noopener noreferrer" class="course-btn">
+                                    Đăng ký tư vấn <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -825,6 +2647,77 @@
     </div>
 
     <script>
+        // ===== CLASSROOM EXPERIENCE GALLERY =====
+        // Thêm, xóa hoặc đổi ảnh lớp học tại danh sách này.
+        const CLASSROOM_SLIDES = [
+            {
+                image: "ảnh minh họa cho các lớp/ChatGPT Image 00_49_51 28 thg 8, 2026.png",
+                title: "Cộng Đồng Học Viên Trẻ",
+                subtitle: "Kết nối • Tương tác • Tự tin giao tiếp",
+                courseIndex: 5
+            },
+            {
+                image: "ảnh minh họa cho các lớp/1787852012035_2210191805283630649_1257549613002764006_d4bbeeb4b8888eeeba4831d6529429a5.jpg",
+                title: "Khoảnh Khắc Lớp Học Online",
+                subtitle: "Học vui mỗi ngày cùng giáo viên Leo English",
+                courseIndex: 1
+            },
+            {
+                image: "ảnh minh họa cho các lớp/1787852011983_2210191805283630649_1257549613002764006_9b53f43a338a87379f8b2be320ae864e.jpg",
+                title: "Giao Tiếp Qua Tình Huống",
+                subtitle: "Thực hành • Phản xạ • Tiến bộ tự nhiên",
+                courseIndex: 1
+            },
+            {
+                image: "ảnh minh họa cho các lớp/1787852012085_2210191805283630649_1257549613002764006_7fc502ba14d138f788939dd06e610420.jpg",
+                title: "Học Tập Cùng Cộng Đồng",
+                subtitle: "Chia sẻ năng lượng và nâng cấp tiếng Anh",
+                courseIndex: 5
+            },
+            {
+                image: "ảnh minh họa cho các lớp/1787852012137_2210191805283630649_1257549613002764006_32ce4588f2e37b0af675c03aa1a60c26.jpg",
+                title: "Tương Tác Trong Từng Bài Học",
+                subtitle: "Không gian gần gũi • Hoạt động sinh động",
+                courseIndex: 1
+            },
+            {
+                image: "ảnh minh họa cho các lớp/1787852012181_2210191805283630649_1257549613002764006_1aaaa2303e3f395435e80d68162e7ce6.jpg",
+                title: "Tự Tin Nói Tiếng Anh",
+                subtitle: "Phản xạ chủ động • Kết nối chân thật",
+                courseIndex: 1
+            },
+            {
+                image: "ảnh minh họa cho các lớp/775638844_1726543601726506_7403724201806920573_n.jpg",
+                title: "Lớp Kèm 1:1 Cá Nhân Hóa",
+                subtitle: "Một giáo viên • Một học viên • Một mục tiêu",
+                courseIndex: 0
+            },
+            {
+                image: "ảnh minh họa cho các lớp/784252618_1733356284378571_7591128007503207505_n.jpg",
+                title: "Học Liệu Tương Tác",
+                subtitle: "Vocabulary • Listening • Reading • Grammar",
+                courseIndex: 4
+            },
+            {
+                image: "ảnh minh họa cho các lớp/ChatGPT Image 00_37_52 28 thg 8, 2026.png",
+                title: "VIP Coaching Experience",
+                subtitle: "Lộ trình riêng biệt cho từng học viên",
+                courseIndex: 0
+            },
+            {
+                image: "ảnh minh họa cho các lớp/ChatGPT Image Aug 28, 2026, 12_39_51 AM.png",
+                title: "Learning Together, Growing Together",
+                subtitle: "Mỗi buổi học là một bước tiến mới",
+                courseIndex: 5
+            },
+            {
+                image: "ảnh minh họa cho các lớp/ChatGPT Image Aug 28, 2026, 12_42_54 AM.png",
+                title: "English Communication Community",
+                subtitle: "Practice • Interaction • Confidence",
+                courseIndex: 1
+            }
+        ];
+
         const firebaseConfig = {
             apiKey: "AIzaSyBr5WUp7m6kEfzJur4HLqEMS6vCDKhgjyA",
             authDomain: "leo-english-hub.firebaseapp.com",
@@ -885,6 +2778,8 @@
             createFireflies();
             initScrollAnimations();
             setupMobileMenu();
+            initClassroomGallery();
+            initLeoEcosystem();
         };
 
         function handleLogin() { document.getElementById('loginModal').style.display = 'flex'; }
@@ -967,7 +2862,7 @@
         }
 
         function initScrollAnimations() {
-            const cards = document.querySelectorAll('.level-card, .course-card');
+            const cards = document.querySelectorAll('.level-card, .leo-classroom-reveal');
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach((entry, index) => {
                     if (entry.isIntersecting) {
@@ -983,6 +2878,359 @@
                 card.style.transform = 'translateY(40px)';
                 observer.observe(card);
             });
+        }
+
+        // ===== LEO EDUCATION ECOSYSTEM BANNER =====
+        function initLeoEcosystem() {
+            const section = document.getElementById('leo-ecosystem');
+            if (!section) return;
+
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const cards = section.querySelectorAll('.leo-ecosystem-card');
+            const canvas = section.querySelector('.leo-ecosystem-fireworks');
+            const context = canvas.getContext('2d');
+            const colors = ['#FFD659', '#55E8FF', '#A875FF', '#FF68C7', '#FF675D'];
+            let particles = [];
+            let canvasWidth = 0;
+            let canvasHeight = 0;
+            let animationFrame = null;
+            let sectionVisible = false;
+            let introPlayed = false;
+            let introUntil = 0;
+            let nextLaunch = 0;
+            let nextAmbient = 0;
+            let lastFrameTime = 0;
+
+            cards.forEach((card) => {
+                card.addEventListener('pointermove', (event) => {
+                    const rect = card.getBoundingClientRect();
+                    card.style.setProperty('--spot-x', `${((event.clientX - rect.left) / rect.width) * 100}%`);
+                    card.style.setProperty('--spot-y', `${((event.clientY - rect.top) / rect.height) * 100}%`);
+                });
+                card.addEventListener('pointerleave', () => {
+                    card.style.removeProperty('--spot-x');
+                    card.style.removeProperty('--spot-y');
+                });
+            });
+
+            section.querySelectorAll('[data-eco-scroll]').forEach((button) => {
+                button.addEventListener('click', () => {
+                    const target = document.getElementById(button.dataset.ecoScroll);
+                    if (target) target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+                    if (!reducedMotion) {
+                        launchBurst(canvasWidth * 0.38, canvasHeight * 0.27, 0.9);
+                        window.setTimeout(() => launchBurst(canvasWidth * 0.66, canvasHeight * 0.2, 0.78), 180);
+                    }
+                });
+            });
+
+            if (reducedMotion || !context) return;
+
+            function resizeCanvas() {
+                const rect = canvas.getBoundingClientRect();
+                const density = Math.min(window.devicePixelRatio || 1, 1.25);
+                canvasWidth = Math.max(1, rect.width);
+                canvasHeight = Math.max(1, rect.height);
+                canvas.width = Math.round(canvasWidth * density);
+                canvas.height = Math.round(canvasHeight * density);
+                context.setTransform(density, 0, 0, density, 0, 0);
+            }
+
+            function launchBurst(x, y, strength = 1) {
+                const isMobile = window.innerWidth <= 620;
+                const count = Math.round((isMobile ? 25 : 48) * strength);
+                const color = colors[Math.floor(Math.random() * colors.length)];
+
+                for (let index = 0; index < count; index++) {
+                    const angle = (Math.PI * 2 * index / count) + Math.random() * 0.18;
+                    const speed = (1.7 + Math.random() * 3.8) * strength;
+                    const life = 52 + Math.random() * 34;
+                    particles.push({
+                        x,
+                        y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        life,
+                        maxLife: life,
+                        color,
+                        size: 1.2 + Math.random() * 1.8
+                    });
+                }
+            }
+
+            function drawFrame(timestamp) {
+                if (!sectionVisible || document.hidden) {
+                    animationFrame = null;
+                    return;
+                }
+
+                const timeScale = Math.min(2, Math.max(0.5, (timestamp - lastFrameTime) / 16.67 || 1));
+                lastFrameTime = timestamp;
+                context.clearRect(0, 0, canvasWidth, canvasHeight);
+
+                if (timestamp < introUntil && timestamp >= nextLaunch) {
+                    launchBurst(canvasWidth * (0.16 + Math.random() * 0.68), canvasHeight * (0.12 + Math.random() * 0.43), 0.72 + Math.random() * 0.36);
+                    nextLaunch = timestamp + (window.innerWidth <= 620 ? 760 : 520) + Math.random() * 260;
+                } else if (timestamp >= introUntil && timestamp >= nextAmbient) {
+                    launchBurst(canvasWidth * (0.18 + Math.random() * 0.64), canvasHeight * (0.12 + Math.random() * 0.34), window.innerWidth <= 620 ? 0.36 : 0.48);
+                    nextAmbient = timestamp + 4200 + Math.random() * 2600;
+                }
+
+                particles = particles.filter((particle) => {
+                    particle.life -= timeScale;
+                    if (particle.life <= 0) return false;
+                    particle.vy += 0.045 * timeScale;
+                    particle.vx *= Math.pow(0.992, timeScale);
+                    particle.vy *= Math.pow(0.994, timeScale);
+                    particle.x += particle.vx * timeScale;
+                    particle.y += particle.vy * timeScale;
+
+                    const opacity = Math.max(0, particle.life / particle.maxLife);
+                    context.beginPath();
+                    context.globalAlpha = opacity;
+                    context.fillStyle = particle.color;
+                    context.shadowColor = particle.color;
+                    context.shadowBlur = 9;
+                    context.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+                    context.fill();
+                    return true;
+                });
+
+                context.globalAlpha = 1;
+                context.shadowBlur = 0;
+                animationFrame = window.requestAnimationFrame(drawFrame);
+            }
+
+            function startAnimation() {
+                if (!sectionVisible || document.hidden || animationFrame) return;
+                lastFrameTime = performance.now();
+                animationFrame = window.requestAnimationFrame(drawFrame);
+            }
+
+            const visibilityObserver = new IntersectionObserver((entries) => {
+                sectionVisible = entries[0].isIntersecting;
+                if (sectionVisible) {
+                    if (!introPlayed) {
+                        introPlayed = true;
+                        introUntil = performance.now() + 5000;
+                        nextLaunch = performance.now();
+                        nextAmbient = introUntil + 3600;
+                    }
+                    startAnimation();
+                } else if (animationFrame) {
+                    window.cancelAnimationFrame(animationFrame);
+                    animationFrame = null;
+                }
+            }, { threshold: 0.08 });
+
+            resizeCanvas();
+            visibilityObserver.observe(section);
+            window.addEventListener('resize', resizeCanvas);
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) startAnimation();
+            });
+        }
+
+        function initClassroomGallery() {
+            const root = document.getElementById('classroom-gallery');
+            if (!root || !CLASSROOM_SLIDES.length) return;
+
+            const shell = root.querySelector('.leo-classroom-shell');
+            const viewport = root.querySelector('.leo-classroom-viewport');
+            const track = document.getElementById('leoClassroomTrack');
+            const dots = document.getElementById('leoClassroomDots');
+            const thumbnails = document.getElementById('leoClassroomThumbnails');
+            const status = document.getElementById('leoClassroomStatus');
+            const prevButton = root.querySelector('.leo-classroom-nav--prev');
+            const nextButton = root.querySelector('.leo-classroom-nav--next');
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            track.innerHTML = CLASSROOM_SLIDES.map((slide, index) => `
+                <article id="leo-classroom-slide-${index}" class="leo-classroom-slide${index === 0 ? ' is-active' : ''}" role="group" aria-roledescription="slide" aria-label="${index + 1} trên ${CLASSROOM_SLIDES.length}: ${slide.title}" aria-hidden="${index === 0 ? 'false' : 'true'}">
+                    <img class="leo-classroom-image" src="${slide.image}" alt="${slide.title} tại Leo English" ${index === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"'} decoding="async" draggable="false">
+                    <div class="leo-classroom-slide-content">
+                        <div>
+                            <span class="leo-classroom-tag">LEO ENGLISH • CLASS MOMENTS</span>
+                            <h3 class="leo-classroom-slide-title">${slide.title}</h3>
+                            <p class="leo-classroom-slide-subtitle">${slide.subtitle}</p>
+                        </div>
+                        <button class="leo-classroom-course-link" type="button" data-course-index="${slide.courseIndex}" tabindex="${index === 0 ? '0' : '-1'}">XEM LỚP HỌC →</button>
+                    </div>
+                </article>
+            `).join('');
+
+            dots.innerHTML = CLASSROOM_SLIDES.map((slide, index) => `
+                <button class="leo-classroom-dot${index === 0 ? ' is-active' : ''}" type="button" role="tab" aria-selected="${index === 0 ? 'true' : 'false'}" aria-controls="leo-classroom-slide-${index}" aria-label="Xem ảnh ${index + 1}: ${slide.title}" data-slide-index="${index}"></button>
+            `).join('');
+
+            thumbnails.innerHTML = CLASSROOM_SLIDES.map((slide, index) => `
+                <button class="leo-classroom-thumbnail${index === 0 ? ' is-active' : ''}" type="button" aria-label="Xem ảnh thu nhỏ ${index + 1}: ${slide.title}" data-slide-index="${index}">
+                    <img src="${slide.image}" alt="" loading="lazy" decoding="async">
+                </button>
+            `).join('');
+
+            const slides = Array.from(track.querySelectorAll('.leo-classroom-slide'));
+            const dotButtons = Array.from(dots.querySelectorAll('.leo-classroom-dot'));
+            const thumbnailButtons = Array.from(thumbnails.querySelectorAll('.leo-classroom-thumbnail'));
+            let currentIndex = 0;
+            let autoplayTimer = null;
+            let isHovering = false;
+            let isDragging = false;
+            let dragStartX = 0;
+            let dragBaseOffset = 0;
+            let resizeFrame = null;
+
+            slides.forEach((slide) => {
+                const image = slide.querySelector('.leo-classroom-image');
+                const showImage = () => slide.classList.add('is-loaded');
+                image.addEventListener('load', showImage, { once: true });
+                image.addEventListener('error', showImage, { once: true });
+                if (image.complete) showImage();
+            });
+
+            function getCenteredOffset(index) {
+                const activeSlide = slides[index];
+                return (viewport.clientWidth / 2) - (activeSlide.offsetLeft + activeSlide.offsetWidth / 2);
+            }
+
+            function positionTrack(extraOffset = 0) {
+                const offset = getCenteredOffset(currentIndex) + extraOffset;
+                track.style.transform = `translate3d(${offset}px, 0, 0)`;
+                return offset;
+            }
+
+            function stopAutoplay() {
+                if (autoplayTimer) {
+                    window.clearTimeout(autoplayTimer);
+                    autoplayTimer = null;
+                }
+            }
+
+            function startAutoplay() {
+                stopAutoplay();
+                if (reducedMotion || document.hidden || isHovering || isDragging) return;
+                autoplayTimer = window.setTimeout(() => goToSlide(currentIndex + 1, false), 3000);
+            }
+
+            function updateThumbnailPosition() {
+                const activeThumbnail = thumbnailButtons[currentIndex];
+                const left = activeThumbnail.offsetLeft - (thumbnails.clientWidth - activeThumbnail.offsetWidth) / 2;
+                thumbnails.scrollTo({ left: Math.max(0, left), behavior: reducedMotion ? 'auto' : 'smooth' });
+            }
+
+            function goToSlide(index, announce = true) {
+                currentIndex = (index + slides.length) % slides.length;
+
+                slides.forEach((slide, slideIndex) => {
+                    const isActive = slideIndex === currentIndex;
+                    slide.classList.toggle('is-active', isActive);
+                    slide.setAttribute('aria-hidden', String(!isActive));
+                    slide.querySelector('.leo-classroom-course-link').tabIndex = isActive ? 0 : -1;
+                });
+
+                dotButtons.forEach((dot, dotIndex) => {
+                    const isActive = dotIndex === currentIndex;
+                    dot.classList.toggle('is-active', isActive);
+                    dot.setAttribute('aria-selected', String(isActive));
+                });
+
+                thumbnailButtons.forEach((thumbnail, thumbnailIndex) => {
+                    thumbnail.classList.toggle('is-active', thumbnailIndex === currentIndex);
+                });
+
+                positionTrack();
+                updateThumbnailPosition();
+                if (announce) status.textContent = `Ảnh ${currentIndex + 1} trên ${slides.length}: ${CLASSROOM_SLIDES[currentIndex].title}`;
+                startAutoplay();
+            }
+
+            prevButton.addEventListener('click', () => goToSlide(currentIndex - 1));
+            nextButton.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+            dots.addEventListener('click', (event) => {
+                const button = event.target.closest('[data-slide-index]');
+                if (button) goToSlide(Number(button.dataset.slideIndex));
+            });
+
+            thumbnails.addEventListener('click', (event) => {
+                const button = event.target.closest('[data-slide-index]');
+                if (button) goToSlide(Number(button.dataset.slideIndex));
+            });
+
+            shell.addEventListener('keydown', (event) => {
+                if (event.key === 'ArrowLeft') {
+                    event.preventDefault();
+                    goToSlide(currentIndex - 1);
+                } else if (event.key === 'ArrowRight') {
+                    event.preventDefault();
+                    goToSlide(currentIndex + 1);
+                }
+            });
+
+            viewport.addEventListener('pointerdown', (event) => {
+                if (event.target.closest('button')) return;
+                isDragging = true;
+                dragStartX = event.clientX;
+                dragBaseOffset = getCenteredOffset(currentIndex);
+                viewport.classList.add('is-dragging');
+                viewport.setPointerCapture(event.pointerId);
+                stopAutoplay();
+            });
+
+            viewport.addEventListener('pointermove', (event) => {
+                if (!isDragging) return;
+                track.style.transform = `translate3d(${dragBaseOffset + event.clientX - dragStartX}px, 0, 0)`;
+            });
+
+            function finishDrag(event) {
+                if (!isDragging) return;
+                const distance = event.clientX - dragStartX;
+                isDragging = false;
+                viewport.classList.remove('is-dragging');
+                if (Math.abs(distance) > 55) {
+                    goToSlide(currentIndex + (distance < 0 ? 1 : -1));
+                } else {
+                    positionTrack();
+                    startAutoplay();
+                }
+            }
+
+            viewport.addEventListener('pointerup', finishDrag);
+            viewport.addEventListener('pointercancel', finishDrag);
+
+            root.addEventListener('mouseenter', () => {
+                isHovering = true;
+                stopAutoplay();
+            });
+
+            root.addEventListener('mouseleave', () => {
+                isHovering = false;
+                startAutoplay();
+            });
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) stopAutoplay();
+                else startAutoplay();
+            });
+
+            track.addEventListener('click', (event) => {
+                const button = event.target.closest('.leo-classroom-course-link');
+                if (!button) return;
+                const courseCards = document.querySelectorAll('.zoom-grid .course-card');
+                const courseCard = courseCards[Number(button.dataset.courseIndex)];
+                if (!courseCard) return;
+                courseCard.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+                courseCard.classList.remove('is-gallery-highlight');
+                window.requestAnimationFrame(() => courseCard.classList.add('is-gallery-highlight'));
+                window.setTimeout(() => courseCard.classList.remove('is-gallery-highlight'), 1400);
+            });
+
+            window.addEventListener('resize', () => {
+                if (resizeFrame) window.cancelAnimationFrame(resizeFrame);
+                resizeFrame = window.requestAnimationFrame(() => positionTrack());
+            });
+
+            window.requestAnimationFrame(() => goToSlide(0, false));
         }
 
     </script>
